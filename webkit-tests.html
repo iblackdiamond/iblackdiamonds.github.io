@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKDIAMOND WebKit Diagnostics</title>
+<style>
+*{box-sizing:border-box}body{background:#071225;color:#e8f4ff;font:16px Arial;margin:0}main{max-width:780px;margin:auto;padding:20px}h1{color:#66cfff}section{border:1px solid #335677;background:#10213a;padding:18px;margin:14px 0;border-radius:8px}button{background:#167db1;color:white;padding:13px;border:1px solid #66b9e8;border-radius:6px;margin:5px;font-size:16px}pre,textarea{width:100%;background:#081629;color:#e8f4ff;border:1px solid #416180;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{height:240px}.warn{color:#ffd18b}.pass{color:#85e7b6}.fail{color:#ffb5a8}.result{border-bottom:1px solid #304760;padding:5px}
+</style></head><body><main>
+<h1>◆ BLACKDIAMOND</h1><h2>PS4 14.04 — Unified Host 4.0</h2>
+<p class="warn">Diagnostics and error reporting only. No verified exploit, jailbreak, or payload loader is included.</p>
+<section><h3>Development status</h3><p class="pass">Host: loaded</p><p class="warn">WebKit exploit: NOT VERIFIED | Kernel exploit: NOT VERIFIED | nexHEN loader: LOCKED</p><p>Upload or share diagnostic reports; do not treat browser API tests as exploit validation.</p></section><section><h3>Browser</h3><pre id="browser"></pre></section>
+<section><h3>Compatibility tests</h3><button id="run">RUN ALL TESTS</button><button id="select">SELECT REPORT</button><p id="summary">Ready — press RUN ALL TESTS.</p><div id="results"></div></section>
+<section><h3>Report for troubleshooting</h3><p>Send a photo of failed tests or select the report text.</p><textarea id="report" readonly></textarea></section>
+<section><h3>Manual bug report</h3><p>Describe exactly what happened. This text is included in the troubleshooting report.</p><textarea id="bugnotes" placeholder="Steps, result, error message..."></textarea><button id="appendbug">ADD NOTES TO REPORT</button><button id="clearbug">CLEAR NOTES</button></section><section><h3>Connection and troubleshooting</h3><p id="connection"></p><p>If HTTPS fails on PS4 but HTTP loads, use the working HTTP address for diagnostics. Do not enter credentials on HTTP pages.</p><button id="copy">SELECT FULL REPORT</button><p id="feedback"></p></section><section><h3>nexHEN — Payload readiness</h3>
+<p class="pass">Payload files included in the companion ZIP: nexHEN-PS4.bin and nexHEN-PS4.elf.</p>
+<p class="warn"><strong>START nexHEN: LOCKED</strong> — No verified exploit and loader chain is integrated for an unmodified PS4 14.04.</p>
+<p>WebKit PASS results test browser capabilities; they do not grant code execution or kernel access.</p>
+<p>Official nexHEN instructions require running a compatible exploit first, then loading the BIN from an exploit host/USB or sending the ELF to an existing ELF loader on port 9021.</p>
+<p><a href="https://github.com/ItsJokerZz/nexHEN" style="color:#8edbff">nexHEN project documentation</a></p>
+</section>
+<p>BLACKDIAMOND Unified Host 4.0 — Offline-capable, no external dependencies.</p>
+</main><script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+function put(node,s){node.textContent=s;}
+var tests=[
+["JavaScript",function(){return 2+2===4;}],
+["JSON",function(){return JSON.parse('{"a":1}').a===1;}],
+["ArrayBuffer",function(){return typeof ArrayBuffer==="function"&&new ArrayBuffer(8).byteLength===8;}],
+["TypedArray",function(){return typeof Uint8Array==="function"&&new Uint8Array([1,2])[1]===2;}],
+["DataView",function(){if(typeof DataView!=="function")return false;var v=new DataView(new ArrayBuffer(4));v.setUint32(0,123);return v.getUint32(0)===123;}],
+["Promise API",function(){return typeof Promise==="function";}],
+["WebAssembly API",function(){return typeof WebAssembly!=="undefined";}],
+["Canvas 2D",function(){var c=document.createElement("canvas");return !!(c.getContext&&c.getContext("2d"));}],
+["Performance API",function(){return typeof performance!=="undefined"&&typeof performance.now==="function";}],
+["BigInt API",function(){return typeof BigInt==="function";}],
+["TextEncoder API",function(){return typeof TextEncoder==="function";}],
+["Fetch API",function(){return typeof window.fetch==="function";}],
+["Web Workers API",function(){return typeof window.Worker==="function";}],
+["Local Storage API",function(){try{return typeof window.localStorage!=="undefined";}catch(e){return false;}}],
+["History API",function(){return !!(window.history&&typeof history.pushState==="function");}],
+["URL API",function(){return typeof window.URL==="function";}],
+["MutationObserver API",function(){return typeof window.MutationObserver==="function";}]
+];
+put(el("browser"),"User Agent: "+navigator.userAgent+"\nProtocol: "+location.protocol+"\nLanguage: "+navigator.language);
+put(el("connection"),"Current protocol: "+location.protocol+" | Host: "+location.host);
+function run(){
+var lines=["BLACKDIAMOND Unified Host 4.0","Date: "+new Date().toString(),"URL: "+location.href,"UA: "+navigator.userAgent,""];
+var passes=0,unavailable=0,results=el("results");while(results.firstChild)results.removeChild(results.firstChild);
+for(var i=0;i<tests.length;i++){
+var ok=false,err="";
+try{ok=tests[i][1]()===true;}catch(e){err=" ("+String(e)+")";}
+if(ok)passes++;else unavailable++;
+var d=document.createElement("div");d.className="result "+(ok?"pass":"fail");var line=(ok?"PASS":"UNAVAILABLE")+" — "+tests[i][0]+err;put(d,line);results.appendChild(d);lines.push(line);
+}
+put(el("summary"),passes+" PASS / "+unavailable+" unavailable");
+lines.push("","API support does not prove a jailbreak.");
+el("report").value=lines.join("\n");
+}
+el("appendbug").onclick=function(){var note=el("bugnotes").value;el("report").value+="\n\nUSER BUG NOTES:\n"+note;put(el("feedback"),"Notes added to report.");};
+el("clearbug").onclick=function(){el("bugnotes").value="";};
+window.onunhandledrejection=function(e){el("report").value+="\nUNHANDLED REJECTION: "+String(e.reason);};
+el("run").onclick=run;
+el("select").onclick=function(){el("report").focus();el("report").select();};
+el("copy").onclick=function(){el("report").focus();el("report").select();put(el("feedback"),"Report selected. Use the browser copy command, or send a photo.");};
+window.onerror=function(msg,src,line){el("report").value+="\nPAGE ERROR: "+msg+" line "+line;put(el("feedback"),"A page error was logged in the report.");return false;};
+// Tests run only after the RUN ALL TESTS button is pressed.
+}());
+</script></body></html>
