@@ -1,0 +1,17 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BLACKDIAMOND 14.04 V4</title>
+<style>body{background:#07112a;color:#e3efff;font:16px Arial;max-width:920px;margin:auto;padding:20px}h1{color:#69d5ff}button{background:#1969d2;color:white;padding:13px;border:0;border-radius:8px;font-size:16px}pre{background:#112650;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}</style>
+<h1>BLACKDIAMOND 14.04 — SOURCE CHECK V4</h1><p>READ-ONLY: No exploit, HEN, kernel read or memory patch.</p><button id="run">RUN SOURCE CHECK</button><pre id="log">READY</pre>
+<script>
+(async function(){
+const out=document.getElementById('log'),lines=[];function line(s){lines.push(s);out.textContent=lines.join('\n')}
+async function get(name,binary){let r=await fetch('./'+name+'?v4='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return binary?r.arrayBuffer():r.text()}
+document.getElementById('run').onclick=async function(){
+lines.length=0;line('SOURCE CHECK V4 — STATIC ONLY');
+for(const [name,needle] of [['core.js','normal-clone-miss/arrlen='],['ps4_offsets.js','no 14.02 fallback'],['afterglow-g.js','bdVerifyHen1404'],['jb-g.js','finishUI(false)']]){
+try{let s=await get(name);line(name+': '+(s.includes(needle)?'MARKER PRESENT — behavior NOT verified':'MISSING expected marker'))}catch(e){line(name+': '+e.message)}}
+try{let s=await get('hx_kevent.js');line('hx_kevent.js: PRESENT; bridge compatibility UNVERIFIED')}catch(e){line('hx_kevent.js: '+e.message+'; BRIDGE MISSING')}
+try{let b=await get('hen1404.bin',true);line('hen1404.bin size='+b.byteLength);if(!crypto||!crypto.subtle){line('SHA256 unavailable — BLOCKED')}else{let h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');line('SHA256 '+h);line(b.byteLength===515328&&h==='345f559871cde914b8d95c99f823708e9d86f792dcb8141424b14a09911e4d46'?'UPSTREAM HASH MATCH; hardware UNVERIFIED':'MISMATCH — DO NOT LOAD')}}catch(e){line('hen1404.bin: '+e.message+' — BLOCKED')}
+line('END: NO JAILBREAK CLAIM');
+};
+})();
+</script>

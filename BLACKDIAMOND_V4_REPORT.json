@@ -1,0 +1,21 @@
+{
+  "source": "User-uploaded ZIP",
+  "changed_files": [
+    "core.js",
+    "ps4_offsets.js"
+  ],
+  "added_files": [
+    "blackdiamond_1404_source_check_v4.html",
+    "BLACKDIAMOND_V4_REPORT.json",
+    "V4_README.txt"
+  ],
+  "index_html_unchanged": true,
+  "hen1404_sha256": "0aaccf0b5c605cfd8ae346245ce52c02569bcc8aead9f68aced240bd1e2883ac",
+  "hen1404_size": 293532,
+  "hen1404_expected_size": 515328,
+  "hen1404_matches_upstream_claim": false,
+  "hx_kevent_exists": false,
+  "webKit_primitive_1404": "UNVERIFIED",
+  "hen_1404": "BLOCKED",
+  "scope": "Read-only diagnostics and status corrections; no working jailbreak claimed"
+}
