@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test_bridge_v20.mjs",
+    "audit": "node audit_v21.mjs",
+    "check": "node test_bridge_v20.mjs && node audit_v21.mjs",
+    "preflight:v22": "node v22_preflight.mjs"
+  }
+}

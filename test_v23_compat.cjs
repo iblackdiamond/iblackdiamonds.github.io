@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const src = fs.readFileSync(__dirname + '/core.js','utf8');
+assert(src.includes('const huge = BigInt(1) << BigInt(40);'));
+assert(!/\b(?:0x[0-9a-f]+|[0-9]+)n\b/i.test(src),'BigInt literal remains');
+assert(src.includes('typeof BigInt !== "function"'),'BigInt feature guard missing');
+const huge = BigInt(1) << BigInt(40);
+assert.equal(huge, 1099511627776n);
+for (let b=0;b<256;b++) assert.equal(huge + BigInt(b), (1n << 40n) + BigInt(b));
+const krw = fs.readFileSync(__dirname + '/sp_hx_krw.js','utf8');
+assert(krw.includes('unavailable("STAGE3_LAYOUT")'));
+assert(krw.includes('unavailable("KWRITE8")'));
+const bridge = fs.readFileSync(__dirname + '/hx_kevent.js','utf8');
+assert(bridge.includes('kernelVerified: false'));
+console.log('V23 PASS: BigInt parse-safety, 256 value comparisons, kernel guards retained');

@@ -1,0 +1,31 @@
+{
+  "target": "PS4 14.04",
+  "hardwareVerified": false,
+  "findings": [
+    {
+      "code": "BRIDGE_NOT_EXPLOIT",
+      "level": "BLOCKER",
+      "evidence": "hx_kevent.js only registers a supplied provider; does not create one"
+    },
+    {
+      "code": "KERNEL_DISABLED",
+      "level": "BLOCKER",
+      "evidence": "stage3/stage4/kread8/kwrite8 explicitly fail closed"
+    },
+    {
+      "code": "LEGACY_BIGINT",
+      "level": "NOTICE",
+      "evidence": "Legacy kernel file uses BigInt literals; do not load in unsupported WebKit"
+    },
+    {
+      "code": "CORE_NOT_REGISTERING_BRIDGE",
+      "level": "BLOCKER",
+      "evidence": "core.js does not register a provider with hx_kevent.js"
+    },
+    {
+      "code": "OFFSETS_PRESENT",
+      "level": "INFO",
+      "evidence": "14.04 label exists; static presence is not runtime verification"
+    }
+  ]
+}
