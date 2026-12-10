@@ -48,7 +48,8 @@ const FROM_LANDING = (function () {
     if (cameFrom !== here) return false;
     const file = r.pathname.slice(cameFrom.length);
     return file === "" || file === "index.html" || file === "blackdiamond_1404_manual_test_v9.html" ||
-      file === "blackdiamond_v26_kernel_test.html";
+      file === "blackdiamond_v26_kernel_test.html" ||
+      file === "blackdiamond_v27_kernel_test.html";
   } catch (e) {
     return false;
   }
