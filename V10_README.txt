@@ -1,0 +1,1 @@
+BLACKDIAMOND V10: upload blackdiamond_1404_one_click_v10.html alongside V9 files. One START runs sequential non-exploit checks. The current hen1404.bin SHA differs from upstream and the chain is not verified; execution remains blocked. No external redirect. index.html unchanged.
