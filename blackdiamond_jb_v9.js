@@ -47,7 +47,8 @@ const FROM_LANDING = (function () {
     const here = location.pathname.replace(/[^/]*$/, "");
     if (cameFrom !== here) return false;
     const file = r.pathname.slice(cameFrom.length);
-    return file === "" || file === "index.html" || file === "blackdiamond_1404_manual_test_v9.html";
+    return file === "" || file === "index.html" || file === "blackdiamond_1404_manual_test_v9.html" ||
+      file === "blackdiamond_v26_kernel_test.html";
   } catch (e) {
     return false;
   }
@@ -233,6 +234,10 @@ function mark(tag, detail) {
       0,
       lines.length - 600,
     );
+  }
+
+  if (SHOW_LOG) {
+    try { localStorage.setItem("BD_V26_LOG", lines.slice(-250).join("\n").slice(-28000)); } catch (e) {}
   }
 
   if (SHOW_LOG && outEl) {

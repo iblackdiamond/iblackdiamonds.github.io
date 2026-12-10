@@ -208,6 +208,36 @@
 
   <p class="byline">BLACKDIAMOND host · upstream exploit credit: iDntUseModz</p>
 
+<script>
+/* V25: persist visible log. This is diagnostic only and does not change exploit primitives. */
+(function(){
+ var KEY='BD_V25_LOG';
+ if(location.search.indexOf('bdv25=1')<0)return;
+ var prev='';
+ function save(){
+   try{
+     var out=document.getElementById('out'), state=document.getElementById('state');
+     var body=(out?out.innerText||out.textContent:'');
+     var txt='V25 WebKit-only\n'+(state?state.textContent+'\n':'')+body;
+     if(txt===prev)return;
+     prev=txt;
+     localStorage.setItem(KEY,txt.slice(-28000));
+   }catch(e){}
+ }
+ window.addEventListener('error',function(e){try{localStorage.setItem(KEY,(localStorage.getItem(KEY)||'')+'\nPAGE ERROR '+e.message)}catch(_){}},true);
+ window.addEventListener('pagehide',save);
+ window.addEventListener('beforeunload',save);
+ document.addEventListener('DOMContentLoaded',function(){
+   try{localStorage.setItem(KEY,'V25 WebKit-only page loaded');}catch(e){}
+   var out=document.getElementById('out');
+   if(out&&typeof MutationObserver==='function'){
+     var observer=new MutationObserver(save);
+     observer.observe(out,{subtree:true,childList:true,characterData:true});
+   }
+   setInterval(save,1200);
+ });
+})();
+</script>
   <script type="module">
     import "./blackdiamond_jb_v9.js";
   </script>
