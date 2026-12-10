@@ -1,0 +1,710 @@
+{
+  "title": "BLACKDIAMOND 14.04 OFFLINE ELF RVA AUDIT",
+  "method": "ELF base + RVA; PT_LOAD/OS-specific distinction; no function/patch byte validation",
+  "kernel_sha256": "02a24fef18c4993e0c5f1c5a22ea83114dab2d7fb32e7a0d63fce488d90f3563",
+  "firmware_authenticity_verified": false,
+  "rva_base_assumed": "0xffffffffca688000",
+  "counts": {
+    "OS_SPECIFIC_FILE_BACKED_NOT_PT_LOAD": 2,
+    "MEMORY_ONLY": 9,
+    "FILE_BACKED": 72,
+    "OUTSIDE_SEGMENTS": 3
+  },
+  "entries": [
+    {
+      "name": "k_prison0",
+      "rva": "0x0111fa18",
+      "segment": 3,
+      "status": "OS_SPECIFIC_FILE_BACKED_NOT_PT_LOAD",
+      "file_offset": "0xd1fa18",
+      "bytes_hex": null
+    },
+    {
+      "name": "k_rootvnode",
+      "rva": "0x02136e90",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k_sysent",
+      "rva": "0x01102b70",
+      "segment": 3,
+      "status": "OS_SPECIFIC_FILE_BACKED_NOT_PT_LOAD",
+      "file_offset": "0xd02b70",
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_allproc",
+      "rva": "0x01b28538",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_m_temp",
+      "rva": "0x01520d00",
+      "segment": 4,
+      "status": "FILE_BACKED",
+      "file_offset": "0xd20d00",
+      "bytes_hex": "4afc7529be7f8d2ae0e8c07b"
+    },
+    {
+      "name": "k1404_sbl_driver_mapped",
+      "rva": "0x02647350",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_sbl_pfs_sx",
+      "rva": "0x0265c080",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_sbl_keymgr_key_slots",
+      "rva": "0x02668040",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_sbl_keymgr_key_rbtree",
+      "rva": "0x02668050",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_sbl_keymgr_buf_va",
+      "rva": "0x0266c000",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_sbl_keymgr_buf_gva",
+      "rva": "0x0266c808",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_fpu_ctx",
+      "rva": "0x026542c0",
+      "segment": 4,
+      "status": "MEMORY_ONLY",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_xfast_syscall",
+      "rva": "0x000001c0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x1c0",
+      "bytes_hex": "0f01f86548892425a8020000"
+    },
+    {
+      "name": "k1404_malloc",
+      "rva": "0x00009520",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x9520",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_free",
+      "rva": "0x000096e0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x96e0",
+      "bytes_hex": "554889e54157415641545348"
+    },
+    {
+      "name": "k1404_memcpy",
+      "rva": "0x002bdac0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x2bdac0",
+      "bytes_hex": "554889e54989fa4901d24939"
+    },
+    {
+      "name": "k1404_memset",
+      "rva": "0x001fa870",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x1fa870",
+      "bytes_hex": "554889e553504889fb85f674"
+    },
+    {
+      "name": "k1404_memcmp",
+      "rva": "0x00395060",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x395060",
+      "bytes_hex": "554889e54885d2741d31c90f"
+    },
+    {
+      "name": "k1404_strlen",
+      "rva": "0x0036b880",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x36b880",
+      "bytes_hex": "554889e5488d47ff0f1f8400"
+    },
+    {
+      "name": "k1404_printf",
+      "rva": "0x002e0a90",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x2e0a90",
+      "bytes_hex": "554889e5534883ec58488d1d"
+    },
+    {
+      "name": "k1404_sx_xlock",
+      "rva": "0x000a3840",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0xa3840",
+      "bytes_hex": "554889e54157415653504889"
+    },
+    {
+      "name": "k1404_sx_xunlock",
+      "rva": "0x000a3a00",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0xa3a00",
+      "bytes_hex": "554889e5415653654c8b3425"
+    },
+    {
+      "name": "k1404_fpu_kern_enter",
+      "rva": "0x001e0590",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x1e0590",
+      "bytes_hex": "554889e5415653488b9f8803"
+    },
+    {
+      "name": "k1404_fpu_kern_leave",
+      "rva": "0x001e0650",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x1e0650",
+      "bytes_hex": "554889e5415653488b9f8803"
+    },
+    {
+      "name": "k1404_eventhandler_register",
+      "rva": "0x00224890",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x224890",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_vmspace_acquire_ref",
+      "rva": "0x002f7c60",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x2f7c60",
+      "bytes_hex": "554889e5488b8f6801000048"
+    },
+    {
+      "name": "k1404_vmspace_free",
+      "rva": "0x002f7a90",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x2f7a90",
+      "bytes_hex": "554889e5535083bfd8010000"
+    },
+    {
+      "name": "k1404_vm_map_lock_read",
+      "rva": "0x002f7df0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x2f7df0",
+      "bytes_hex": "554889e580bf1a0100000089"
+    },
+    {
+      "name": "k1404_vm_map_unlock_read",
+      "rva": "0x002f7e40",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x2f7e40",
+      "bytes_hex": "554889e541565380bf1a0100"
+    },
+    {
+      "name": "k1404_vm_map_lookup_entry",
+      "rva": "0x002f8430",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x2f8430",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_proc_rwmem",
+      "rva": "0x00366cf0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x366cf0",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_sceSblACMgrGetPathId",
+      "rva": "0x003b3bc0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x3b3bc0",
+      "bytes_hex": "554889e54156534885ff0f84"
+    },
+    {
+      "name": "k1404_sceSblServiceMailbox",
+      "rva": "0x00630930",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x630930",
+      "bytes_hex": "554889e54157415641545348"
+    },
+    {
+      "name": "k1404_mini_syscore_self_binary",
+      "rva": "0x0153d6c8",
+      "segment": 4,
+      "status": "FILE_BACKED",
+      "file_offset": "0xd3d6c8",
+      "bytes_hex": "13c4ec8ae74714890c344d12"
+    },
+    {
+      "name": "k1404_strstr",
+      "rva": "0x0021d390",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x21d390",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_sceSblAuthMgrSmIsLoadable2",
+      "rva": "0x0063d7a0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x63d7a0",
+      "bytes_hex": "554889e54157415653504989"
+    },
+    {
+      "name": "k1404_sceSblAuthMgrGetSelfInfo",
+      "rva": "0x0063dfe0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x63dfe0",
+      "bytes_hex": "554889e5833f02b8dbffffff"
+    },
+    {
+      "name": "k1404_sceSblAuthMgrSmStart",
+      "rva": "0x0063eb70",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x63eb70",
+      "bytes_hex": "554889e54156534883ec1048"
+    },
+    {
+      "name": "k1404_sceSblAuthMgrVerifyHeader",
+      "rva": "0x0063d800",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x63d800",
+      "bytes_hex": "554889e553504889fbe86213"
+    },
+    {
+      "name": "k1404_RsaesPkcs1v15Dec2048CRT",
+      "rva": "0x0021c340",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x21c340",
+      "bytes_hex": "b94000000041b800010000e9"
+    },
+    {
+      "name": "k1404_Sha256Hmac",
+      "rva": "0x001f9470",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x1f9470",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_AesCbcCfb128Encrypt",
+      "rva": "0x00341b80",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x341b80",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_AesCbcCfb128Decrypt",
+      "rva": "0x00341db0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x341db0",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_sceSblDriverSendMsg_0",
+      "rva": "0x0061cf70",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x61cf70",
+      "bytes_hex": "554889e531d25de904000000"
+    },
+    {
+      "name": "k1404_sceSblPfsSetKeys",
+      "rva": "0x006276b0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x6276b0",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_sceSblKeymgrSetKeyStorage",
+      "rva": "0x00625710",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x625710",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_sceSblKeymgrSetKeyForPfs",
+      "rva": "0x0062c000",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x62c000",
+      "bytes_hex": "554889e54157415641545349"
+    },
+    {
+      "name": "k1404_sceSblKeymgrCleartKey",
+      "rva": "0x0062c340",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x62c340",
+      "bytes_hex": "554889e54157415641545341"
+    },
+    {
+      "name": "k1404_sceSblKeymgrSmCallfunc",
+      "rva": "0x0062bbd0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x62bbd0",
+      "bytes_hex": "554889e553504889fb488d3d"
+    },
+    {
+      "name": "k1404_hook_sceSblACMgrGetPathId",
+      "rva": "0x00642fbc",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x642fbc",
+      "bytes_hex": "e8ff0bd7ff803d4091050201"
+    },
+    {
+      "name": "k1404_hook_sceSblAuthMgrIsLoadable2",
+      "rva": "0x0064310e",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x64310e",
+      "bytes_hex": "e88da6ffff8945c4488d3df3"
+    },
+    {
+      "name": "k1404_hook_sceSblAuthMgrVerifyHeader1",
+      "rva": "0x006438a6",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x6438a6",
+      "bytes_hex": "e8559fffff85c0741b4189c4"
+    },
+    {
+      "name": "k1404_hook_sceSblAuthMgrVerifyHeader2",
+      "rva": "0x00644589",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x644589",
+      "bytes_hex": "e87292ffff85c0741a4189c5"
+    },
+    {
+      "name": "k1404_hook_sceSblAuthMgrSmLoadSelfSeg",
+      "rva": "0x00640fbd",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x640fbd",
+      "bytes_hex": "e86ef9feff4c89ff488d35a8"
+    },
+    {
+      "name": "k1404_hook_sceSblAuthMgrSmLoadSelfBlk",
+      "rva": "0x00641bf8",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x641bf8",
+      "bytes_hex": "e833edfeff4c89f7488d356d"
+    },
+    {
+      "name": "k1404_hook_sceSblKeymgrSetKeyStorage",
+      "rva": "0x006257b5",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x6257b5",
+      "bytes_hex": "e8b677ffff89c383f8f5755e"
+    },
+    {
+      "name": "k1404_hook_sceSblKeymgrInvalidateKey",
+      "rva": "0x0062d1bd",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x62d1bd",
+      "bytes_hex": "e87e66a7ff4c8b3d77ae0302"
+    },
+    {
+      "name": "k1404_hook_npdrm_decrypt_isolated_rif",
+      "rva": "0x0064d510",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x64d510",
+      "bytes_hex": "e8bbe6fdff85c0751c8b855c"
+    },
+    {
+      "name": "k1404_hook_npdrm_decrypt_rif_new",
+      "rva": "0x0064e2de",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x64e2de",
+      "bytes_hex": "e8edd8fdff85c0754d8b855c"
+    },
+    {
+      "name": "k1404_hook_mountpfs_setkeys1",
+      "rva": "0x006a3e39",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x6a3e39",
+      "bytes_hex": "e87238f8ff4883c43085c0c7"
+    },
+    {
+      "name": "k1404_hook_mountpfs_setkeys2",
+      "rva": "0x006a406a",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x6a406a",
+      "bytes_hex": "e84136f8ff4883c43085c00f"
+    },
+    {
+      "name": "k1404_patch_sblRcMgrIsAllowDebugMenu",
+      "rva": "0x0001d100",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x1d100",
+      "bytes_hex": "8d3d9afd73024c8d65b84c8d"
+    },
+    {
+      "name": "k1404_patch_sblRcMgrIsStoreMode",
+      "rva": "0x0001d460",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x1d460",
+      "bytes_hex": "74444c8db5f0f7ffff448a3a"
+    },
+    {
+      "name": "k1404_patch_CreateUserForIDU",
+      "rva": "0x0018b3b0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x18b3b0",
+      "bytes_hex": "fdffffe908fdffff488d3dcd"
+    },
+    {
+      "name": "k1404_patch_remote_play_menu",
+      "rva": "0x00ec8be2",
+      "segment": null,
+      "status": "OUTSIDE_SEGMENTS",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_patch_app_installer",
+      "rva": "0x001389a0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x1389a0",
+      "bytes_hex": "ffff4489f783e7df8b590401"
+    },
+    {
+      "name": "k1404_patch_check_system_version",
+      "rva": "0x003ca3a7",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x3ca3a7",
+      "bytes_hex": "3d096c4200894150488b8350"
+    },
+    {
+      "name": "k1404_patch_check_title_system_update",
+      "rva": "0x003cd5f0",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x3cd5f0",
+      "bytes_hex": "554889e54157415641554154"
+    },
+    {
+      "name": "k1404_patch_sceKernelIsGenuineCEX1",
+      "rva": "0x0016f5a4",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x16f5a4",
+      "bytes_hex": "4c89fa4989442478488b4608"
+    },
+    {
+      "name": "k1404_patch_sceKernelIsGenuineCEX2",
+      "rva": "0x00874c14",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x874c14",
+      "bytes_hex": "e3fa1ea63d02f3fa1098110c"
+    },
+    {
+      "name": "k1404_patch_sceKernelIsGenuineCEX3",
+      "rva": "0x008c4f32",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x8c4f32",
+      "bytes_hex": "221b22290746e7ff00003641"
+    },
+    {
+      "name": "k1404_patch_sceKernelIsGenuineCEX4",
+      "rva": "0x00a287e4",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0xa287e4",
+      "bytes_hex": "f221154b558221134bfff261"
+    },
+    {
+      "name": "k1404_patch_nidf_libSceDipsw1",
+      "rva": "0x0016f5d2",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x16f5d2",
+      "bytes_hex": "46304989842498000000488b"
+    },
+    {
+      "name": "k1404_patch_nidf_libSceDipsw2",
+      "rva": "0x0024e11c",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x24e11c",
+      "bytes_hex": "4c89f7e85cd711004883f817"
+    },
+    {
+      "name": "k1404_patch_nidf_libSceDipsw3",
+      "rva": "0x00874c42",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x874c42",
+      "bytes_hex": "fe12b3fe13e9c5f2645fd224"
+    },
+    {
+      "name": "k1404_patch_nidf_libSceDipsw4",
+      "rva": "0x00a28812",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0xa28812",
+      "bytes_hex": "422113a8a1c22111d891f1f5"
+    },
+    {
+      "name": "k1404_patch_enable_data_mount",
+      "rva": "0x00323380",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x323380",
+      "bytes_hex": "ffeb2b85dbb8060000000f44"
+    },
+    {
+      "name": "k1404_patch_enable_psvr",
+      "rva": "0x00dafb80",
+      "segment": null,
+      "status": "OUTSIDE_SEGMENTS",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_patch_enable_fpkg",
+      "rva": "0x003de07f",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x3de07f",
+      "bytes_hex": "b94c200000488b50104801ca"
+    },
+    {
+      "name": "k1404_patch_fake_free",
+      "rva": "0x00fd13f9",
+      "segment": null,
+      "status": "OUTSIDE_SEGMENTS",
+      "file_offset": null,
+      "bytes_hex": null
+    },
+    {
+      "name": "k1404_patch_pkg_installer",
+      "rva": "0x00a11d31",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0xa11d31",
+      "bytes_hex": "0000008f0000009100000093"
+    },
+    {
+      "name": "k1404_patch_ext_hdd",
+      "rva": "0x0061465d",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x61465d",
+      "bytes_hex": "900a000000000000418b874c"
+    },
+    {
+      "name": "k1404_patch_debug_trophies",
+      "rva": "0x0074d5e9",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x74d5e9",
+      "bytes_hex": "89f631dbeb0c9048ffc34863"
+    },
+    {
+      "name": "k1404_patch_disable_screenshot",
+      "rva": "0x000d2216",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0xd2216",
+      "bytes_hex": "8b8540ffffff2b852cffffff"
+    },
+    {
+      "name": "k1404_proc_p_comm_offset",
+      "rva": "0x00000454",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x454",
+      "bytes_hex": "8b8330010000493b47407408"
+    },
+    {
+      "name": "k1404_proc_path_offset",
+      "rva": "0x00000474",
+      "segment": 2,
+      "status": "FILE_BACKED",
+      "file_offset": "0x474",
+      "bytes_hex": "c7c00000000000894c21f048"
+    }
+  ],
+  "notes": [
+    "FILE_BACKED means address maps to file-backed PT_LOAD, NOT a valid symbol or safe patch.",
+    "MEMORY_ONLY is within PT_LOAD memory but outside p_filesz (e.g. BSS).",
+    "OS_SPECIFIC_FILE_BACKED_NOT_PT_LOAD is not a standard PT_LOAD mapping.",
+    "OUTSIDE_SEGMENTS means no program-header mem range under assumed base; not automatically wrong.",
+    "No PS4 hardware exploit executed."
+  ]
+}
