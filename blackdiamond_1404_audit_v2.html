@@ -1,0 +1,37 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BLACKDIAMOND 14.04 Audit V2</title>
+<style>body{background:#071533;color:#d9ecff;font:17px Arial,sans-serif;margin:auto;max-width:950px;padding:20px}h1{color:#61c8ff}button{background:#1977ef;color:white;border:0;border-radius:8px;padding:14px;font-size:16px;margin:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102957;padding:18px;border-radius:10px;line-height:1.55}.note{color:#a7c7e9}</style>
+<h1>💎 BLACKDIAMOND 14.04 — AUDIT V2</h1><p>READ-ONLY: Δεν εκτελεί exploit, kernel calls ή HEN. Δεν ισχυρίζεται jailbreak.</p><button id="run">RUN AUDIT V2</button><button id="copy">COPY LOG</button><pre id="log">READY</pre><p class="note">Η παρουσία αρχείου δεν σημαίνει συμβατότητα. SHA match σημαίνει ταύτιση με αναφερόμενο upstream hash, όχι ασφάλεια.</p>
+<script>(function(){
+var lines=[],log=document.getElementById('log');
+function add(s){lines.push(s);log.textContent=lines.join('\n')}
+function get(n,b){return fetch('./'+n+'?auditv2='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return b?r.arrayBuffer():r.text()})}
+function read(n){return get(n,false).catch(function(e){add(n+': ERROR '+e.message);return null})}
+function sha(buf){if(!window.crypto||!crypto.subtle||!crypto.subtle.digest)return Promise.resolve(null);return crypto.subtle.digest('SHA-256',buf).then(function(d){return Array.from(new Uint8Array(d)).map(function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}).catch(function(){return null})}
+async function run(){
+lines=[];add('BLACKDIAMOND 14.04 AUDIT V2 — STATIC ONLY');
+var jb=await read('jb-g.js');
+if(jb!==null){
+add('jb-g.js: '+(jb.indexOf('finishUI(false)')>=0?'PRESENT fail-state UI marker':'WARNING fail-state UI marker missing'));
+add('jb-g.js: '+(jb.indexOf('finishUI(true)')>=0?'WARNING success UI call exists; review control flow':'No finishUI(true) string found (not proof of correct flow)'))}
+var ag=await read('afterglow-g.js');
+if(ag!==null){
+add('afterglow-g.js: '+(ag.indexOf('bdVerifyHen1404')>=0?'PRESENT 14.04 SHA guard (not executed)':'MISSING 14.04 SHA guard'));
+add('afterglow-g.js: '+(ag.indexOf('falling back to hen1402_184.bin')>=0||ag.indexOf('retrying with hen1402_184.bin')>=0?'DANGER 14.02 fallback text found':'No known unsafe 14.02 fallback text found'));
+add('afterglow-g.js: '+(ag.indexOf('0x0b3a258')>=0?'PRESENT 14.04 padding':'MISSING 14.04 padding'));
+add('afterglow-g.js: '+(ag.indexOf('HEN_HOOK_SITES')>=0?'PRESENT embedded hook source':'NO embedded hook source (standalone classifier checked below)'))}
+var bridge=await read('sp_hx_krw.js');
+if(bridge!==null)add('sp_hx_krw.js: '+(bridge.indexOf('hxBridge')>=0?'REQUIRES hxBridge; no runtime validation':'No hxBridge marker found'));
+var hx=await read('hx_kevent.js');
+if(hx!==null)add('hx_kevent.js: '+(/export\s+(?:async\s+)?function\s+hxBridge|export\s*\{[^}]*hxBridge/.test(hx)?'hxBridge export marker PRESENT; behavior UNVERIFIED':'NO hxBridge export; NOT COMPATIBLE AS-IS'));
+var hooks=await read('hen_hook_audit.js');
+if(hooks!==null)add('hen_hook_audit.js: '+(hooks.indexOf('CHANGED_UNVERIFIED')>=0?'PRESENT passive classifier; NO KERNEL READ':'Classifier missing CHANGED_UNVERIFIED marker'));
+try{var b=await get('hen1404.bin',true),digest=await sha(b);
+add('hen1404.bin: size='+b.byteLength+' (expected 515328)');
+add('hen1404.bin: SHA256='+(digest||'UNAVAILABLE'));
+add('hen1404.bin: '+(digest===null?'UNVERIFIED — WebCrypto unavailable; DO NOT LOAD':b.byteLength===515328&&digest==='345f559871cde914b8d95c99f823708e9d86f792dcb8141424b14a09911e4d46'?'UPSTREAM HASH MATCH; hardware still UNVERIFIED':'MISMATCH — DO NOT LOAD'))}
+catch(e){add('hen1404.bin: ERROR '+e.message+' — DO NOT LOAD')}
+add('DONE: STATIC AUDIT ONLY. NO JAILBREAK CLAIM.');
+}
+document.getElementById('run').onclick=function(){run().catch(function(e){add('AUDIT ERROR '+e.message)})};
+document.getElementById('copy').onclick=function(){var t=lines.join('\n');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(function(){prompt('Copy log',t)});else prompt('Copy log',t)};
+})();</script></html>
