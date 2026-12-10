@@ -39,5 +39,5 @@
 
   
   if (countEl) countEl.textContent =
-    "PhantomHEN ready. 14.04 kernel exploit loaded. Click to begin.";
+    "IDLE — experimental chain NOT RUN. Click to attempt manually.";
 })();

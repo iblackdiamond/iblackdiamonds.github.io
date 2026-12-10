@@ -1426,8 +1426,8 @@ function reportComposition() {
   }
 
   if (compositionState === 2) {
-    emit("NORMAL-CLONE-MISS", "known-reference-returned=true-arrlen=" + compositionLength + "-caplen=" + copiedLength);
-    scheduleSafeRetry("normal-clone-miss/arrlen=" + compositionLength + "/caplen=" + copiedLength);
+    emit("NORMAL-CLONE-MISS", "known-reference-returned=true");
+    scheduleSafeRetry("normal-clone-miss");
     return;
   }
 
