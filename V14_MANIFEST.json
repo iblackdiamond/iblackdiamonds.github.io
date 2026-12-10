@@ -1,0 +1,217 @@
+{
+  "status": "UNVERIFIED_DIAGNOSTIC_ONLY",
+  "files": {
+    "go.html": {
+      "size": 464,
+      "sha256": "893a39ab8e3d966c997bd822f190e0f9dc048186243e672d6c28033a413b20d7"
+    },
+    "go-s.html": {
+      "size": 249,
+      "sha256": "4fb6ffe752fc77fe7e9c1577e16a061ca50103282433fc871d512aff3fdd1451"
+    },
+    "blackdiamond_1404_integration_v14.html": {
+      "size": 2427,
+      "sha256": "6331bfa725b3395e38690fa8117bd0ab0a854a569a85e3ba472500bd6a452f05"
+    },
+    "blackdiamond_1404_dual_launch_v12.html": {
+      "size": 4066,
+      "sha256": "b252e987c0a9ee4170380d2943b9372e47ab89e5876dae98ef18b3daf285439a"
+    },
+    "ps4_offsets.js": {
+      "size": 21829,
+      "sha256": "b59fca7475658312b89f5a9df4176b58bcc15f5c2dedba8bf201d5a81509e2c1"
+    },
+    "afterglow-g.js": {
+      "size": 67582,
+      "sha256": "ac4467d2ab326e26d6d479f5efaeb0d19501e1fcc3700aadcbf7674b15254280"
+    },
+    "SHA256_MANIFEST.json": {
+      "size": 3372,
+      "sha256": "f7cc3ba77f1198caa4cd02b2ee17259a318a1e7b79625b6ade115d3e3f3c776d"
+    },
+    "V9_README.txt": {
+      "size": 434,
+      "sha256": "84eee8e7609be9ce9c4cd1d08baf8161194ea92e7feb63dd07dd5ee201cd5be2"
+    },
+    "BLACKDIAMOND_AUDIT_V2_REPORT.json": {
+      "size": 422,
+      "sha256": "02a76c7d7788a8ed489d6dc5ef7b62866159e61d36c1671ba800025bac1f9b6b"
+    },
+    "hx_kevent.js": {
+      "size": 517,
+      "sha256": "be726a054594da88e8fd8797eb2ebac4c193507d06e82f5ef9abc983af64250e"
+    },
+    "blackdiamond_source_audit_1404.html": {
+      "size": 3705,
+      "sha256": "299c4aa8d73f948242c9728536574f6c5510ebf03f2447e8de8d37c11d632dfe"
+    },
+    "README_V12.txt": {
+      "size": 595,
+      "sha256": "736ce740da81893b39756426205632814e37127fcbdad773e879a41aad136359"
+    },
+    "READ_ME_BEFORE_TEST.txt": {
+      "size": 782,
+      "sha256": "a7fd65778d94fd02f3728a5e7a9058a73f81dc3e07843ed43bd0d2c27c4937fe"
+    },
+    "blackdiamond_1404_deep_audit.html": {
+      "size": 4935,
+      "sha256": "253caa343edcfebb09a1a143756ca2a67c16c4ecc1f049e72ca8b61030c75bcc"
+    },
+    "blackdiamond_jb_v9.js": {
+      "size": 27853,
+      "sha256": "1c763a465b05890fa599883797d90aad3ba4c7c82737440db4595e5dcd3a3739"
+    },
+    "AUDIT_V2_README.txt": {
+      "size": 388,
+      "sha256": "462e9470108e9801283a108b434b1f09627e4006468b0a17c55f3a7896e83e84"
+    },
+    "START_HEN_1402_EXPERIMENTAL.bat": {
+      "size": 1427,
+      "sha256": "d3060b37f6e15381c5f579242d5dc1142c34a9be8a3cd9f1f8dd5c2ec316cb94"
+    },
+    "server.py": {
+      "size": 20221,
+      "sha256": "6f68482bfe1da159877d60088ed08c73661d3387e98931f95ada4c64418391a8"
+    },
+    "index (1).html": {
+      "size": 4430,
+      "sha256": "f0b85c3ea24ed058b706271eafd129adc949587471dcc9472c3771aab34887e1"
+    },
+    "matrix.js": {
+      "size": 946,
+      "sha256": "9c7de4b2459c79ed9c5b487496b03e77fc16530ead3f4fda0108ace6a1d5551e"
+    },
+    "sp_hx_krw.js": {
+      "size": 6241,
+      "sha256": "c5ecf3343455b089d1a454b7d65c683999570b6d7c2198f1e1fe2248930ea141"
+    },
+    "blackdiamond_1404_manual_test_v8.html": {
+      "size": 2910,
+      "sha256": "f825671a272ff153aa4789225dfd37677695ee76aa55bf858e49858320da1646"
+    },
+    "README (2).md": {
+      "size": 949,
+      "sha256": "d8dfc345c02229d2e87c1425aee7985c05427287e15c27265af5564a8c230ebd"
+    },
+    "patchset.bin": {
+      "size": 641,
+      "sha256": "615f275b96831cc04173757db39e93f0d27b52888976af2a6444604aa8ac5dbf"
+    },
+    "START_HEN_1404.bat": {
+      "size": 1069,
+      "sha256": "24e7464dd632d794ac6c98275d4718c778451d0d00463503fc968e229602e6db"
+    },
+    "hen1402_184.bin": {
+      "size": 764096,
+      "sha256": "3be46ac549ce044354809d096b0368f88ad5c54e8495a6b59b276380ba284a62"
+    },
+    "int64.js": {
+      "size": 2547,
+      "sha256": "86d695f5c18a37aeb6b53a58cbf1718b2eed96b75679bc62a12561deb1583d56"
+    },
+    "blackdiamond_1404_manual_test_v9.html": {
+      "size": 2939,
+      "sha256": "15c6a098bbb07d13af3e019cc17311c0b0f5020a441e3d3c35caf7a472201d18"
+    },
+    "README_V14_INTEGRATION.md": {
+      "size": 1347,
+      "sha256": "9b148d871e4b7b9dc17c5b758453959a5c215f4eb34881acf841fc3a7a576a36"
+    },
+    "blackdiamond_1404_launch_v9.html": {
+      "size": 7118,
+      "sha256": "eac2c2abea6faf9bb8ebf305e3aef8be775b835cce799faac5244f5fcd8b4668"
+    },
+    "README.md": {
+      "size": 1812,
+      "sha256": "4beaaca1d530f47dbb0ee6985b510c2a31a3dd8d96ac3e17a9a1234332f562e2"
+    },
+    "akatsuki.png": {
+      "size": 241740,
+      "sha256": "67b0dfe3eecfdc88ebce2d6c014cab58fbbb6b733ce58ff9b2b5a66a6fe90e96"
+    },
+    "blackdiamond_1404_debug_v13.html": {
+      "size": 4903,
+      "sha256": "d2913c00ef731396795efc3fd46bbe29c2833d69c7702084c9a19e68fd08e4c8"
+    },
+    "style.css": {
+      "size": 8920,
+      "sha256": "98cc17e48e96396048a8f563f5625163ea90f48cb800a8de7739ba49032d2c67"
+    },
+    "webkit-tests.html": {
+      "size": 6547,
+      "sha256": "1cdb3e45bb9f5acfe9da214959a857d017ad40936e4ab1dd17031018afb1eeb8"
+    },
+    "blackdiamond_1404_audit_v2.html": {
+      "size": 4338,
+      "sha256": "5cc6148d811568effc5cdfe91000c7432e4022b5e8aacbfa9f10e7914286cefa"
+    },
+    "README.txt": {
+      "size": 634,
+      "sha256": "4004ebda7ece33f9898ea0d4a4c938893c1f88b31e398b8bbb0e96477968de0b"
+    },
+    "README_MANUAL_V8.txt": {
+      "size": 879,
+      "sha256": "683e98b6db06f1057c31a6f884585284995d13471f492ebec71b03a14983c009"
+    },
+    "jb-g.js": {
+      "size": 27801,
+      "sha256": "ca517acf3023ee90aa646e5f0c0c10019fffad7ae5383c3419c302dd017f4b13"
+    },
+    "README_V13.txt": {
+      "size": 982,
+      "sha256": "26862fce609b76d1745642b960d74a2e7aceff2c90eb24adfe0a9c5d3a2c716e"
+    },
+    "hen_hook_audit.js": {
+      "size": 1061,
+      "sha256": "d415937d5abf7fedec77bde9f0aceb281754a0cfe3f8d3622fee56fad277a8ee"
+    },
+    "sp_hx_tables.js": {
+      "size": 2878,
+      "sha256": "27b8ea9a49587a3e48bd78d3e0f4dea86ed62894412f3a9f5e0b9d543a529c81"
+    },
+    "launch.html": {
+      "size": 7102,
+      "sha256": "a7f96c5a0c4d9d38b2e0aabb531de702f7c6a8504489b34a040b23bf960f4bac"
+    },
+    "README.html": {
+      "size": 1361,
+      "sha256": "90c7a37d0719814e9969dbb2a92b32eb0c89d9e01dd17d38894effe754c9d551"
+    },
+    "core.js": {
+      "size": 44365,
+      "sha256": "7f27c15a9a598173da628d47aa9d6740b686d71829ddaaf5f7b0fc7d68fb80ee"
+    },
+    "nexHEN-PS4.bin": {
+      "size": 1706816,
+      "sha256": "fa80a464ce0a99daf831926438088e914da09039d72177e688a89ad6b68c6e9c"
+    },
+    "mem.js": {
+      "size": 26701,
+      "sha256": "f8d2bca7f040af09cc8f0f57ae5adea3331972a2fd08d0f50bfc963012f641e9"
+    },
+    "nexHEN-PS4.elf": {
+      "size": 1793592,
+      "sha256": "276076fae61dedb43fbb4add98846236ec45a193f1c08712b9d746b142305175"
+    },
+    "BLACKDIAMOND_REVIEW_REPORT.json": {
+      "size": 385,
+      "sha256": "06e5d6b76b9c3913105e038ed134f782b67dcb617c5a560d0e607a0cce339daa"
+    },
+    "index.html": {
+      "size": 4425,
+      "sha256": "6d6736348ef9f603feb83e8a551a823ad3da8a6aa165cf784495b7c9d75fd11b"
+    },
+    "launch.js": {
+      "size": 991,
+      "sha256": "397e780d1d488f9ccd7800088480317ed9a136dbc8d53ff3d578b9aa0bcd67a3"
+    },
+    "hen1404.bin": {
+      "size": 293532,
+      "sha256": "0aaccf0b5c605cfd8ae346245ce52c02569bcc8aead9f68aced240bd1e2883ac"
+    },
+    "logo.png": {
+      "size": 75934,
+      "sha256": "604669a13ae52fd9f4a257532113b9b09656dcc2ad926530bacea1a7e4974bb9"
+    }
+  }
+}
