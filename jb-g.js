@@ -999,13 +999,14 @@ let allDone = false,
         if (params.get("afterglow") === "probe") {
           ag.probeAfterglow(agCtx);
         } else {
-          await ag.runAfterglow(agCtx, { tries: 8 });
+          const result = await ag.runAfterglow(agCtx, { tries: 8 });
+          mark("AG-RESULT", result ? "Kernel stage returned; HEN NOT VERIFIED" : "Kernel stage FAILED");
         }
       } catch (agError) {
         mark("AG-FAIL", agError && agError.message ? agError.message : String(agError));
       }
       allDone = true;
-      finishUI(true);
+      finishUI(false); // Never show success without independently verified HEN hooks
       
       
       

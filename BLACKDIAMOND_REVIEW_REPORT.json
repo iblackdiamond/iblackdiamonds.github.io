@@ -1,0 +1,11 @@
+{
+  "binary_size": 293532,
+  "binary_sha256": "0aaccf0b5c605cfd8ae346245ce52c02569bcc8aead9f68aced240bd1e2883ac",
+  "upstream_expected_sha256": "345f559871cde914b8d95c99f823708e9d86f792dcb8141424b14a09911e4d46",
+  "binary_valid": false,
+  "hx_kevent_exists": false,
+  "js_syntax": "PASS",
+  "hardware_test": "NOT RUN",
+  "hook_beacon_integrated": false,
+  "live_host_modified": false
+}

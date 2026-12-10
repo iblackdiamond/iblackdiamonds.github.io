@@ -1001,8 +1001,8 @@ async function attempt(ctx, opts) {
   const henBin = is1404 ? "hen1404.bin" : "hen1402_184.bin";
   let preflightHen = await fetchBytes(henBin, "preflight");
   if (is1404 && (!preflightHen || !preflightHen.length)) {
-    say("[preflight] hen1404.bin not found, falling back to hen1402_184.bin on 14.04 hw");
-    preflightHen = await fetchBytes("hen1402_184.bin", "preflight");
+    say("[preflight] BLOCKED: hen1404.bin missing; refusing 14.02 fallback");
+    return false;
   }
   if (!preflightHen || !preflightHen.length) {
     say("[preflight] HEN bin missing (tried " + henBin + "); no kernel operations performed");
@@ -1010,6 +1010,10 @@ async function attempt(ctx, opts) {
   }
   if (!is1404 && preflightHen.length !== 764096) {
     say("[preflight] hen1402_184.bin wrong size " + preflightHen.length + " (expected 764096); no kernel operations performed");
+    return false;
+  }
+  if (is1404 && !(await bdVerifyHen1404(preflightHen))) {
+    say("[preflight] BLOCKED: 14.04 payload SHA256/size mismatch or WebCrypto unavailable");
     return false;
   }
   if (preflightHen[0] !== 0xE9) {
@@ -1722,8 +1726,7 @@ async function attempt(ctx, opts) {
   try {
     iface.payload = await loadPayload(payloadFile);
     if (is1404 && !iface.payload) {
-      say("[p] hen1404.bin load failed, retrying with hen1402_184.bin on 14.04 hw");
-      iface.payload = await loadPayload("hen1402_184.bin");
+      say("[p] BLOCKED: 14.04 payload failed; refusing 14.02 fallback");
     }
   } catch (e) {
     say("[p] Error starting HEN thread: " + (e && e.message));
@@ -1750,6 +1753,16 @@ async function fetchBytes(url, tag) {
   }
 }
 
+async function bdVerifyHen1404(bytes) {
+  if (!bytes || bytes.length !== 515328 ||
+      typeof crypto === "undefined" || !crypto.subtle || !crypto.subtle.digest) return false;
+  try {
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    const hex = Array.from(digest, b => b.toString(16).padStart(2, "0")).join("");
+    return hex === "345f559871cde914b8d95c99f823708e9d86f792dcb8141424b14a09911e4d46";
+  } catch (_) { return false; }
+}
+
 async function loadPayload(url, vorab) {
   const c = host();
   let blob = vorab || null;
@@ -1759,6 +1772,10 @@ async function loadPayload(url, vorab) {
   }
 
   if (!blob.length) { say("[p] " + url + " is empty"); return false; }
+  if (_is1404 && (url !== "hen1404.bin" || !(await bdVerifyHen1404(blob)))) {
+    say("[p] BLOCKED: invalid 14.04 payload");
+    return false;
+  }
   
   if (url === "hen1402_184.bin" && !_is1404 && blob.length !== 764096) {
     say("[p] hen1402_184.bin wrong length " + blob.length + " (expected 764096), stopping");
