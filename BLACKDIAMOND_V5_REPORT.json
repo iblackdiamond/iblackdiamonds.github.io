@@ -1,0 +1,15 @@
+{
+  "source": "uploaded repo zip",
+  "changes": [
+    "core.js diagnostic only",
+    "ps4_offsets.js status only",
+    "new blackdiamond_1404_start.html",
+    "new blackdiamond_1404_preflight.js"
+  ],
+  "index_unchanged": true,
+  "hen1404_size": 293532,
+  "hen1404_sha256": "0aaccf0b5c605cfd8ae346245ce52c02569bcc8aead9f68aced240bd1e2883ac",
+  "hx_kevent_present": false,
+  "jailbreak_verified": false,
+  "auto_kernel_execution": false
+}

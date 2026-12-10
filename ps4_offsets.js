@@ -658,7 +658,7 @@ PS4["14.04"] = Object.assign({}, PS4["14.02"], {
     "webkit=libkernel-stubs-seeded-from-13.52-table (35/35; same RVAs confirmed identical across 11.50/12.00/13.00/13.50/13.52) " +
     "kernel=afterglow-1404 (data-offsets-DUMP-VERIFIED-2026-12-04 via yxbxO/ps4-14.04-kernel-dump@sha256:02a24fef, " +
     "func-prologues-10/10-PASS hook-sites-8/8-PASS xfast_syscall-CONFIRMED .text-patches-CARRIED-from-14.02-UNVERIFIED) " +
-    "payload=hen1404.bin (SHA256 guarded; no 14.02 fallback; hardware UNVERIFIED)",
+    "payload=hen1404.bin (SHA256 guarded; 14.02 fallback prohibited)",
 
   
   
