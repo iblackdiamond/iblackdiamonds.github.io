@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLACKDIAMOND V43 - File Diagnostics</title>
+<style>body{background:#07101d;color:#d9f9e9;font:16px monospace;padding:16px;max-width:950px;margin:auto}h1{color:#7dfbb8}button{padding:12px;background:#113d32;color:white;border:1px solid #65d8a2}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.bad{color:#ffb0b0}.good{color:#a7ffcf}</style></head>
+<body><h1>BLACKDIAMOND V43 - Resource Diagnostics</h1>
+<p>Checks file availability and expected source markers only. PASS is NOT exploit success.</p>
+<button id="run">Run file checks</button><button id="copy">Copy report</button>
+<pre id="result">Press Run file checks.</pre>
+<script>
+(function(){
+"use strict";
+var names=["index.html","launch.html","jb-g.js","core.js","mem.js","int64.js","ps4_offsets.js","afterglow-g.js","hx_kevent.js","sp_hx_krw.js"];
+var result=document.getElementById("result"),report="";
+function output(s){report=s;result.textContent=s;}
+function check(name){return fetch("./"+name+"?v43="+Date.now(),{cache:"no-store"}).then(function(r){
+ if(!r.ok)return {name:name,ok:false,note:"HTTP "+r.status};
+ return r.text().then(function(s){return {name:name,ok:true,bytes:s.length,text:s};});
+}).catch(function(e){return {name:name,ok:false,note:String(e)};});}
+document.getElementById("run").onclick=function(){
+ output("Checking resources...\n");
+ Promise.all(names.map(check)).then(function(rows){
+ var msg="BLACKDIAMOND V43 RESOURCE REPORT\nTime: "+new Date().toISOString()+"\nUA: "+navigator.userAgent+"\n";
+ rows.forEach(function(r){msg+=(r.ok?"FILE-OK   ":"FILE-FAIL ") + r.name+" "+(r.ok?"chars="+r.bytes:r.note)+"\n";});
+ var jb=rows.filter(function(r){return r.name==="jb-g.js";})[0];
+ var ag=rows.filter(function(r){return r.name==="afterglow-g.js";})[0];
+ msg+="\nSTATIC SOURCE CHECKS (not runtime proof)\n";
+ msg+="JB: "+(jb.ok&&jb.text.indexOf("establishPrimitive")>=0?"primitive import marker present":"missing/unavailable")+"\n";
+ msg+="AG: "+(ag.ok&&ag.text.indexOf("V42-BLOCKED")>=0?"V42 guard marker present":"V42 guard marker missing/unavailable")+"\n";
+ msg+="\nNo WebKit primitive or kernel operation was executed.\n";
+ output(msg);
+ });
+};
+document.getElementById("copy").onclick=function(){
+ var a=document.createElement("textarea");a.value=report;document.body.appendChild(a);a.select();
+ try{document.execCommand("copy");}catch(e){}
+ document.body.removeChild(a);
+};
+})();
+</script></body></html>

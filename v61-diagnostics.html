@@ -1,0 +1,42 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKDIAMOND V61 — Verified Diagnostics</title>
+<style>body{background:#0b1020;color:#e5eaff;font:16px Arial,sans-serif;max-width:820px;margin:auto;padding:20px;line-height:1.5}a{color:#a7cbff}button{background:#21385c;color:white;border:1px solid #6b94cc;border-radius:7px;padding:12px;margin:6px;cursor:pointer}button:disabled{opacity:.5}pre{background:#141c2e;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:7px}section{border:1px solid #455371;padding:14px;margin:12px 0;border-radius:9px}small{color:#c3cee4}</style></head>
+<body><h1>💎 BLACKDIAMOND V61 — Source & Asset Diagnostics</h1>
+<p>Στόχος PS4 14.04. Χωρίς αυτόματη εκτέλεση exploit, kernel syscalls ή patches.</p>
+<section><h2>1. Έλεγχος αρχείων GitHub Pages</h2><button id="run">Run checks</button><button id="save">Save report</button><button id="clear">Clear saved report</button><pre id="log">Ready.</pre><small>PASS σημαίνει μόνο ότι το αρχείο σερβίρεται. Δεν σημαίνει ότι ο κώδικας λειτουργεί στο PS4.</small></section>
+<section><h2>2. Glycerin JavaScript diagnostics</h2><p><a href="v57-glycerin-debug.html">Open Glycerin error replay</a></p><p>Το πραγματικό Glycerin source δεν έχει εντοπιστεί. Το «sr is not a function» δεν έχει διορθωθεί στην άγνωστη υλοποίηση.</p></section>
+<section><h2>3. Afterglow P12</h2><p><a href="p12-isolated/README-TESTERS.txt">Read P12 testers notes</a>. Το P12 έχει ενεργά probes που μπορεί να παγώσουν την κονσόλα. Δεν ξεκινά από αυτή τη σελίδα.</p></section>
+<section><h2>4. Verification</h2><a href="v61-manifest.json">V61 SHA-256 manifest</a><p>Kernel read/write: UNVERIFIED · HEN: NOT TESTED · Glycerin fix: UNVERIFIED.</p></section>
+<script>
+(function(){
+"use strict";
+var names=["launch.html","afterglow-g.js","jb-g.js","ps4_offsets.js","core.js","mem.js","v57-glycerin-diagnostics.js","v57-glycerin-debug.html","p12-isolated/launch.html","p12-isolated/afterglow-g.js","p12-isolated/core.js","p12-isolated/jb-g.js","p12-isolated/ps4_offsets.js","v61-manifest.json"];
+var el=document.getElementById("log"),btn=document.getElementById("run"),lines=[],running=false,storageKey="BD_V61_REPORT";
+function show(){el.textContent=lines.join("\n");}
+function saveLocal(){try{localStorage.setItem(storageKey,lines.join("\n"));}catch(e){}}
+try{var prev=localStorage.getItem(storageKey);if(prev){lines=["LAST SAVED REPORT:",prev];show();}}catch(e){}
+function finish(){running=false;btn.disabled=false;lines.push("FILE CHECK COMPLETE");lines.push("Glycerin fix: UNVERIFIED | Kernel R/W: UNVERIFIED | HEN: NOT TESTED");show();saveLocal();}
+function checkNext(i){
+if(i>=names.length){finish();return;}
+var name=names[i],xhr=new XMLHttpRequest(),settled=false;
+function settle(status,extra){
+if(settled)return;settled=true;
+lines.push(status+" "+name+(extra?" "+extra:""));show();saveLocal();checkNext(i+1);
+}
+try{
+xhr.open("GET",name+"?v61="+Date.now(),true);
+xhr.timeout=12000;
+xhr.onreadystatechange=function(){if(xhr.readyState===4)settle(xhr.status===200?"PASS HTTP 200":"FAIL HTTP "+xhr.status,"");};
+xhr.onerror=function(){settle("FAIL NETWORK","");};
+xhr.ontimeout=function(){settle("FAIL TIMEOUT","");};
+xhr.send();
+}catch(e){settle("FAIL EXCEPTION",String(e));}
+}
+btn.onclick=function(){if(running)return;running=true;btn.disabled=true;lines=["BLACKDIAMOND V61 "+new Date().toISOString(),"MODE: STATIC ASSET CHECK ONLY","ORIGIN: "+location.origin];show();checkNext(0);};
+document.getElementById("save").onclick=function(){
+var txt=lines.join("\n")||el.textContent;
+try{var blob=new Blob([txt],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="BLACKDIAMOND_V61_REPORT.txt";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);}catch(e){el.textContent=txt+"\nSAVE UNSUPPORTED: "+e;}
+};
+document.getElementById("clear").onclick=function(){try{localStorage.removeItem(storageKey);}catch(e){}lines=[];el.textContent="Saved report cleared.";};
+})();
+</script></body></html>

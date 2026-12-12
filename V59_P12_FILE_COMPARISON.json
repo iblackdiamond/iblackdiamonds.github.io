@@ -1,0 +1,72 @@
+{
+  "source": "afterglow-1404-probe-testers-p12(1).zip",
+  "integration": "isolated, original V58 files unchanged",
+  "files": [
+    {
+      "file": "afterglow-g.js",
+      "sha256_p12": "46d0ec8b6e1dbd8c41fa237516a8b9267e35ca2853994549bd41b24198e8d897",
+      "sha256_v58": "129b90e9dccf1ae05f9ce3dc11282a2ad8f5a9e5458dfa5a2c163c4a76f24257",
+      "same_as_v58": false
+    },
+    {
+      "file": "core.js",
+      "sha256_p12": "ca9f4676176f50bd46320bc7fc815c16e8f4c13289b00ac4a34b31e8d0301e8d",
+      "sha256_v58": "d89afe189aa12420d0495bf74b0797816db687c93f3f5b94de8f9936ef4ac3ee",
+      "same_as_v58": false
+    },
+    {
+      "file": "int64.js",
+      "sha256_p12": "611da6a52da5ecf970a3718ab2a4561d3992c655c55342d066d12a9a50554f34",
+      "sha256_v58": "86d695f5c18a37aeb6b53a58cbf1718b2eed96b75679bc62a12561deb1583d56",
+      "same_as_v58": false
+    },
+    {
+      "file": "jb-g.js",
+      "sha256_p12": "6b33c7c9b9de54ddb8ea50ebd78b01e064717a9a1db61755ce4d9af669fef965",
+      "sha256_v58": "1f0736ce83e544f9be2a7edce9a6b336e758f73c7af7a62a5bbde6ce3f466d7e",
+      "same_as_v58": false
+    },
+    {
+      "file": "launch.html",
+      "sha256_p12": "246aa5a2f641e65e22aa70fb7251ca671159d021e64ab777cc9d9029d6587099",
+      "sha256_v58": "fc721360042557b4f12f61b30bfffe3e8d33a6ef63b0e96ba45b775a67ebe6e4",
+      "same_as_v58": false
+    },
+    {
+      "file": "mem.js",
+      "sha256_p12": "71f700963b0fd2da1fd877122561a343507eb71050451a376daaeaf4f71f1da0",
+      "sha256_v58": "f8d2bca7f040af09cc8f0f57ae5adea3331972a2fd08d0f50bfc963012f641e9",
+      "same_as_v58": false
+    },
+    {
+      "file": "ps4_offsets.js",
+      "sha256_p12": "1044a807a5a757d5f81e8462d63011c8455b5aa129210d527b7fc1e802aca0af",
+      "sha256_v58": "3926a841d57de267c065f966cc00e8b6a7a2cc0b4250f18d18ccca709015ed7b",
+      "same_as_v58": false
+    },
+    {
+      "file": "README-TESTERS.txt",
+      "sha256_p12": "324e9b76675cc2acbf8783cafacbec1b58481b3e9640403e20cd426a57b05369",
+      "sha256_v58": null,
+      "same_as_v58": false
+    },
+    {
+      "file": "serve.bat",
+      "sha256_p12": "7b56eb1cfbb91e7087be1c37f426a972f42a8b526c86e2dcb182bbac2eabcdc5",
+      "sha256_v58": null,
+      "same_as_v58": false
+    },
+    {
+      "file": "server.py",
+      "sha256_p12": "9e0d7a6154d043f61d163989495d1203a716b8ebd59968995842215efe06e0be",
+      "sha256_v58": "6f68482bfe1da159877d60088ed08c73661d3387e98931f95ada4c64418391a8",
+      "same_as_v58": false
+    },
+    {
+      "file": "style.css",
+      "sha256_p12": "7715fb9eb029e15b82e0b1243af3b9c74274a30d53ce9c3f8efb5b9ad3ac44a3",
+      "sha256_v58": "98cc17e48e96396048a8f563f5625163ea90f48cb800a8de7739ba49032d2c67",
+      "same_as_v58": false
+    }
+  ]
+}

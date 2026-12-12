@@ -1,0 +1,25 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BLACKDIAMOND V57 | Glycerin Debug</title>
+<style>body{background:#0b0f1c;color:#e5e9f8;font:16px Arial,sans-serif;max-width:780px;margin:0 auto;padding:20px}h1{color:#8ab9ff}button{background:#274c83;border:1px solid #87a9df;color:white;padding:12px;border-radius:8px;margin:4px}pre{background:#151d31;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}small{color:#b4bfd8}</style></head>
+<body><h1>💎 BLACKDIAMOND V57 — Glycerin Debug</h1>
+<p>Offline diagnostic replay — <strong>δεν εκτελεί kernel exploit, race, spray, syscalls ή HEN.</strong></p>
+<button id="run">Run self-test</button><button id="save">Save report</button>
+<pre id="log">Ready. Glycerin source unavailable. This test reproduces JavaScript error patterns only.</pre>
+<small>PASS means the diagnostic harness works, not kernel access. The reported “sr is not a function” is not fixed in the missing Glycerin source.</small>
+<script src="v57-glycerin-diagnostics.js"></script><script>
+(function(){
+var log=document.getElementById("log"),report="";
+function add(s){report+=s+"\n";log.textContent=report;}
+document.getElementById("run").onclick=function(){
+ report="";add("BLACKDIAMOND V57 | "+new Date().toISOString());
+ add("MODE: DIAGNOSTIC REPLAY ONLY");
+ if(!window.BDGlycerinDiagnostics){add("FAIL module not loaded");return;}
+ var records=BDGlycerinDiagnostics.replay(add);
+ add("REPLAY RESULTS "+JSON.stringify(records,null,2));
+ add("Glycerin source: NOT AVAILABLE; Kernel R/W: NOT TESTED; HEN: NOT TESTED");
+};
+document.getElementById("save").onclick=function(){
+var blob=new Blob([report||log.textContent],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="blackdiamond_v57_debug_report.txt";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);
+};
+})();
+</script></body></html>

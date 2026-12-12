@@ -100,7 +100,7 @@ function terse(s) {
   return s;
 }
 
-const SHOW_LOG = params.get("log") === "1";
+const SHOW_LOG = params.get("log") === "1" || params.get("verbose") === "1";
 
 const ramBox =
   document.getElementById("ramBox");
@@ -383,7 +383,9 @@ let allDone = false,
     
     
     
-    const ATTEMPTS = Math.max(1, parseInt(params.get("attempts") || "8", 10) || 8);
+    const requestedAttempts = Number(params.get("attempts"));
+    const ATTEMPTS = Number.isSafeInteger(requestedAttempts) && requestedAttempts >= 1
+      ? Math.min(requestedAttempts, 25) : 8;
 
     const PRIMITIVE_ONLY = params.get("stop") === "primitive";
 
@@ -576,7 +578,7 @@ let allDone = false,
     
     const retryArg = parseInt(params.get("retry") || "", 10);
     const RETRY_MAX = Number.isFinite(retryArg) && retryArg >= 0 ? retryArg : 4;
-    const RETRY_KEY = "jb1352-read-retry";
+    const RETRY_KEY = "jb1404-read-retry";
     const retryCount = () => {
       try {
         const v = parseInt(sessionStorage.getItem(RETRY_KEY) || "0", 10);
@@ -618,7 +620,7 @@ let allDone = false,
         try {
           location.reload();
         } catch (e) {}
-      }, 400);
+      }, 75);
       return true;
     };
     if (retryCount() > 0)
@@ -985,7 +987,18 @@ let allDone = false,
     }
 
     if (params.get("afterglow")) {
-      
+      // V48: An explicit mode is required. Unknown values must never
+      // silently select the kernel run path.
+      const agMode = params.get("afterglow");
+      if (agMode !== "probe" && agMode !== "run") {
+        mark("AG-MODE-INVALID", "Only probe or run are accepted; no kernel stage invoked");
+        mark("KERNEL-ACCESS", "UNVERIFIED; HEN NOT VERIFIED");
+        allDone = true;
+        finishUI(false);
+        return;
+      }
+      mark("AG-MODE", agMode);
+      mark("KERNEL-ACCESS", "UNVERIFIED; no independent kernel read/write proof");
       try {
         const ag = await import("./afterglow-g.js?v=hen1404-ready");
         
@@ -997,10 +1010,13 @@ let allDone = false,
           prepareMany: prepareMany, runPrepared: runPrepared,
         };
         if (params.get("afterglow") === "probe") {
-          ag.probeAfterglow(agCtx);
+          const probe = ag.probeAfterglow(agCtx);
+          mark("AG-PROBE-RESULT",
+            probe && probe.ok ? "PASS (preflight only; not kernel access)" :
+            "BLOCKED: " + (probe && probe.reasons ? probe.reasons.join("; ") : "no probe result"));
         } else {
           const result = await ag.runAfterglow(agCtx, { tries: 8 });
-          mark("AG-RESULT", result ? "Kernel stage returned; HEN NOT VERIFIED" : "Kernel stage FAILED");
+          mark("AG-RESULT", result ? "Stage returned; kernel read/write UNVERIFIED; HEN NOT VERIFIED" : "Kernel stage BLOCKED/FAILED (see AG log); kernel read/write UNVERIFIED");
         }
       } catch (agError) {
         mark("AG-FAIL", agError && agError.message ? agError.message : String(agError));
