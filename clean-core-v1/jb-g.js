@@ -743,7 +743,11 @@ let allDone = false,
     // cannot be caught here and still needs a reboot -- this only recovers
     // the benign, detectable misses.
     const retryArg = parseInt(params.get("retry") || "", 10);
-    const RETRY_MAX = Number.isFinite(retryArg) && retryArg >= 0 ? retryArg : 4;
+    // Probe on 14.04: no automatic page reload after a failed attempt.
+    // Other routes retain their prior default, capped at four.
+    const isP39Probe = params.get("afterglow") === "probe" && params.get("p39") === "1";
+    const RETRY_MAX = isP39Probe ? 0 :
+      (Number.isFinite(retryArg) && retryArg >= 0 ? Math.min(retryArg, 4) : 4);
     const RETRY_KEY = "jb1352-read-retry";
     const retryCount = () => {
       try {
@@ -759,6 +763,11 @@ let allDone = false,
       } catch (e) {}
     };
     const retryBenign = (why) => {
+      if (isP39Probe) {
+        mark("P39-AUTO-RETRY-DISABLED", "reason=" + why + "; manual review required");
+        clearRetry();
+        return false;
+      }
       const n = retryCount();
       if (n >= RETRY_MAX) {
         mark(
@@ -789,8 +798,12 @@ let allDone = false,
       }, 400);
       return true;
     };
-    if (retryCount() > 0)
+    if (isP39Probe) {
+      clearRetry();
+      mark("P39-STABILITY-GUARD", "auto-reload disabled; one attempt per page open");
+    } else if (retryCount() > 0) {
       mark("AUTO-RELOAD-RESUME", "reload=" + retryCount() + "/" + RETRY_MAX);
+    }
 
     state("running the primitive...", "warn");
     await new Promise((r) => setTimeout(r, 0));
