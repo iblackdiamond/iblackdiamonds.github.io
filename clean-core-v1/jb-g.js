@@ -257,6 +257,14 @@ function mark(tag, detail) {
     );
   }
 
+  // Persist genuine runtime marks for inspection after a successful return.
+  // Never claim that a missing log means success: a crashed WebProcess may
+  // never flush its last entries.
+  try {
+    localStorage.setItem("bd1404.online.lastlog", lines.join("\n"));
+    localStorage.setItem("bd1404.online.lasttime", new Date().toISOString());
+  } catch (storageError) {}
+
   if (SHOW_LOG && outEl) {
     outEl.textContent =
       lines.join("\n");
@@ -488,15 +496,20 @@ let allDone = false,
     }
 
 
-    // 14.04 has only inherited WebKit offsets and no verified kernel vector.
-    // Refuse the full chain before attempting a WebKit UAF or kernel stage.
-    // The explicit ?stop=primitive research path above remains separate.
+    // Firmware 14.04: no verified kernel R/W vector.
+    // Full-chain execution is a deliberate opt-in, never an automatic launch.
+    // The ?stop=primitive research path above remains available separately.
     if (fwKey === "14.04") {
-      mark("FW1404-FULL-CHAIN-BLOCKED", "no verified kernel R/W vector; use the safe launch page");
-      state("14.04 full chain blocked: kernel vector unverified", "warn");
-      allDone = true;
-      finishUI(false);
-      return;
+      if (params.get("unsafe_full") !== "1") {
+        mark("FW1404-EXPLICIT-OPT-IN-REQUIRED",
+          "full chain is experimental; add unsafe_full=1 only if you accept crash/reboot risk");
+        state("14.04 experimental full chain requires explicit opt-in", "warn");
+        allDone = true;
+        finishUI(false);
+        return;
+      }
+      mark("FW1404-EXPERIMENTAL-UNBLOCKED",
+        "explicit user opt-in; kernel R/W NOT VERIFIED; crash/reboot possible");
     }
 
     const DO_JB = params.get("jb") !== "0";

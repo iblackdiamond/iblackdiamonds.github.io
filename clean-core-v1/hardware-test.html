@@ -1,0 +1,18 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BLACKDIAMOND 14.04 — Hardware Evidence</title><style>body{background:#10141c;color:#f2f4f9;font:16px Arial,sans-serif;max-width:780px;margin:20px auto;padding:18px}a,button{display:inline-block;background:#2852aa;color:white;padding:13px;border:0;border-radius:6px;margin:5px;text-decoration:none;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#202936;padding:13px}small{color:#bac7d9}section{border:1px solid #3c4658;padding:12px;margin:12px 0;border-radius:7px}b{color:#a7cbff}</style></head><body><h2>💎 BLACKDIAMOND 14.04 — ONLINE HARDWARE TEST</h2><p>Δύο πραγματικές διαδρομές δοκιμής. Καμία δεν ενεργοποιεί <code>unsafe_full=1</code> ή kernel write.</p><section><b>TEST A — WebKit primitive</b><p>Καταγράφει πραγματικά events από την προσπάθεια WebKit και ελέγχει εάν υπάρχει μόνο carrier ή ανεξάρτητη απόδειξη arbitrary R/W.</p><a href="experimental-launch.html?log=1&amp;stop=primitive">Εκκίνηση TEST A</a></section><section><b>TEST B — Afterglow probe</b><p>Προσπάθεια WebKit και στη συνέχεια υπάρχον Afterglow kernel-interface probe. Μπορεί να κολλήσει ή να επανεκκινήσει το PS4.</p><a href="experimental-launch.html?log=1&amp;afterglow=probe">Εκκίνηση TEST B</a></section><section><b>Αποτελέσματα πραγματικής εκτέλεσης</b><p><button id="refresh">Φόρτωση logs</button><button id="clear">Καθαρισμός</button></p><pre id="report">Δεν έχουν φορτωθεί logs.</pre><pre id="raw"></pre></section><small>Αποθήκευσε την πρόοδο στην κονσόλα πριν το test. Αν ο browser κολλήσει, δεν θα υπάρξει απαραίτητα τελικό log. Τα logs μένουν μόνο στο ίδιο browser/origin, δεν αποστέλλονται αυτόματα.</small><script>
+(function(){
+var report=document.getElementById('report'),raw=document.getElementById('raw');
+function show(){
+ var log='',when='';try{log=localStorage.getItem('bd1404.online.lastlog')||'';when=localStorage.getItem('bd1404.online.lasttime')||''}catch(e){report.textContent='STORAGE_UNAVAILABLE: '+e;return}
+ if(!log){report.textContent='NOT TESTED: δεν υπάρχει αποθηκευμένο πραγματικό log.';raw.textContent='';return}
+ var has=function(re){return re.test(log)};
+ var carrier=has(/PRIMITIVE-CARRIER-INSTALLED|PRIMITIVE-ONLY|BASE-ALIGN-ONLY/i);
+ var handoff=has(/AG-HANDOFF/),probe=has(/probe\s+(?:dev|ioctl|census|UDP|VERDICT)/i);
+ var errors=log.split(/\r?\n/).filter(function(x){return /PROOF-FAIL|AG-FAIL|ERROR|THREW|BLOCKED|ENODEV|EINVAL|EBUSY|panic/i.test(x)}).slice(-25);
+ report.textContent='Last log: '+when+'\nWebKit carrier: '+(carrier?'OBSERVED (όχι απόδειξη arbitrary R/W)':'NOT VERIFIED')+'\nWebKit arbitrary R/W: NOT VERIFIED (δεν υπάρχει ανεξάρτητος verifier)\nAfterglow handoff: '+(handoff?'OBSERVED':'NOT OBSERVED')+'\nKernel interface probe: '+(probe?'OBSERVED':'NOT OBSERVED')+'\nKernel exploit: UNAVAILABLE / NOT VERIFIED\nKernel read: NOT IMPLEMENTED\nKernel write: NOT IMPLEMENTED\n\nError lines ('+errors.length+'):\n'+(errors.join('\n')||'Καμία αναγνωρισμένη· δεν αποδεικνύει επιτυχία.')+'\n\nΤο log είναι διάγνωση, όχι απόδειξη kernel R/W.';
+ raw.textContent=log;
+}
+document.getElementById('refresh').onclick=show;
+document.getElementById('clear').onclick=function(){try{localStorage.removeItem('bd1404.online.lastlog');localStorage.removeItem('bd1404.online.lasttime')}catch(e){}show()};
+show();
+})();
+</script></body></html>
