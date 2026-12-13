@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKDIAMOND — Repair Verification V2</title>
+<style>
+body{background:#0b101a;color:#e8efff;font:17px Arial,sans-serif;margin:0;padding:16px}
+main{max-width:820px;margin:auto}h1{font-size:25px}p{line-height:1.5}
+button{background:#286cba;color:white;border:0;border-radius:7px;padding:13px;font-size:16px;margin:6px 6px 6px 0}
+pre,textarea{box-sizing:border-box;width:100%;background:#151e2d;color:#e7f2ff;border:1px solid #53667c;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 monospace}
+textarea{height:150px}.warn{color:#ffd18a}.good{color:#9df2b2}a{color:#91c8ff}
+</style></head><body><main>
+<h1>💎 BLACKDIAMOND — Repair Verification V2</h1>
+<p class="warn">Ασφαλής έλεγχος πηγών για PS4 14.04. Δεν εκτελεί WebKit exploit, kernel code ή HEN. PASS εδώ σημαίνει μόνο ότι πέρασε ο συγκεκριμένος στατικός έλεγχος.</p>
+<p id="device">Firmware: checking…</p>
+<button id="run">RUN SOURCE CHECKS</button>
+<pre id="result">Πάτησε RUN SOURCE CHECKS. Κανένα exploit δεν εκτελείται.</pre>
+<h3>Ανάλυση πραγματικού log</h3>
+<p>Επικόλλησε εδώ τις γραμμές από προηγούμενη εκτέλεση. Το εργαλείο δεν δημιουργεί τεχνητά PASS.</p>
+<textarea id="log" placeholder="Επικόλλησε πραγματικό log…"></textarea>
+<button id="analyze">ANALYZE LOG</button><button id="select">SELECT REPORT</button>
+<pre id="analysis">Δεν έχει δοθεί log.</pre>
+<p>Το ενεργό Afterglow probe υπάρχει ήδη στη σελίδα <a href="./p12-isolated/launch.html?log=1">P12 Launch</a>. Μην το εκτελέσεις ως απόδειξη kernel R/W: είναι πειραματικό και μπορεί να παγώσει το PS4.</p>
+<script>
+(function(){
+var result=document.getElementById('result'), device=document.getElementById('device');
+var ua=navigator.userAgent||'', match=ua.match(/PlayStation\s+4[\/ ](\d+\.\d+)/i);
+device.textContent='Browser: '+(match?'PS4 firmware '+match[1]:'Δεν αναγνωρίστηκε PS4 firmware')+' — '+ua;
+var files=[
+['p12-isolated/launch.html','launch'],
+['p12-isolated/jb-g.js','host'],
+['p12-isolated/afterglow-g.js','afterglow'],
+['p12-isolated/ps4_offsets.js','offsets'],
+['p12-isolated/core.js','module'],
+['p12-isolated/mem.js','module'],
+['p12-isolated/int64.js','module'],
+['p12-isolated/style.css','style']
+];
+function fetchText(path,cb){
+ var x=new XMLHttpRequest(),done=false;
+ function finish(ok,text,code){if(done)return;done=true;cb(ok,text,code)}
+ try{x.open('GET',path+'?bdcheck='+Date.now(),true);x.timeout=12000;
+ x.onreadystatechange=function(){if(x.readyState===4)finish(x.status===200,x.responseText||'',x.status)};
+ x.onerror=function(){finish(false,'',0)};x.ontimeout=function(){finish(false,'',0)};x.send()}
+ catch(e){finish(false,'',0)}
+}
+document.getElementById('run').onclick=function(){
+ var button=this;button.disabled=true;result.textContent='Checking sources…\n';
+ var checks=[],remaining=files.length;
+ function record(ok,label){checks.push({ok:ok,label:label})}
+ files.forEach(function(item){
+ fetchText(item[0],function(ok,body,status){
+ record(ok,'HTTP '+status+' '+item[0]);
+ if(ok&&item[1]==='host'){
+  record(body.indexOf('const OWN_KERNEL_STAGE = !!params.get("afterglow")')>=0,'Afterglow selects own kernel stage');
+  record(body.indexOf('launch.html?log=1')>=0,'Restore redirect targets existing launch.html');
+  record(body.indexOf('launch.html?afterglow=done')>=0,'Completed route targets launch.html');
+  record(body.indexOf('probeAfterglow')>=0,'Probe handoff marker exists');
+ }
+ if(ok&&item[1]==='offsets'){
+  record(body.indexOf('PS4["14.04"]')>=0,'14.04 firmware entry exists');
+  record(body.indexOf('kernel=NONE')>=0,'14.04 kernel=NONE warning preserved');
+ }
+ if(ok&&item[1]==='afterglow'){
+  record(/export\s+(?:async\s+)?function\s+probeAfterglow\s*\(/.test(body),'Probe export exists');
+  record(/export\s+async\s+function\s+runAfterglow/.test(body),'Run export exists (not executed)');
+ }
+ remaining--;
+ if(remaining===0){
+  var pass=0,lines=[];
+  checks.forEach(function(c){if(c.ok)pass++;lines.push((c.ok?'PASS ':'FAIL ')+c.label)});
+  lines.push('SUMMARY '+pass+'/'+checks.length+' static checks');
+  lines.push('KERNEL R/W: NOT VERIFIED');
+  lines.push('HEN: NOT VERIFIED');
+  result.textContent=lines.join('\n');button.disabled=false;
+ }
+ });
+ });
+};
+document.getElementById('analyze').onclick=function(){
+ var text=document.getElementById('log').value||'',out=document.getElementById('analysis');
+ if(!text.trim()){out.textContent='NO LOG: δεν έγινε ανάλυση.';return}
+ var lines=text.split(/\r?\n/),tags=['PROOF-FAIL','PROOF-OK','PRIMITIVE-OK','READ-PRIMITIVE-PASS','AG-HANDOFF','AG-FAIL','AG-RESULT','AG probe vector','FW-STATUS','JB-THREW','AG-PROBE-RESULT'],found=[];
+ tags.forEach(function(tag){var hits=lines.filter(function(l){return l.indexOf(tag)>=0});if(hits.length)found.push(tag+' ('+hits.length+')\n'+hits.slice(0,4).join('\n'))});
+ var failure=/PROOF-FAIL|AG-FAIL|JB-THREW|vector none/i.test(text);
+ out.textContent='LOG INPUT: '+lines.length+' lines\n'+(found.join('\n\n')||'Δεν βρέθηκαν γνωστοί δείκτες.')+
+ '\n\nFAILURE INDICATORS: '+(failure?'PRESENT — χρειάζεται εξέταση':'NOT SEEN — δεν αποδεικνύει kernel success')+
+ '\nKERNEL R/W: NOT VERIFIED BY THIS ANALYZER';
+};
+document.getElementById('select').onclick=function(){
+ var el=document.getElementById('result');if(window.getSelection&&document.createRange){var r=document.createRange();r.selectNodeContents(el);window.getSelection().removeAllRanges();window.getSelection().addRange(r)}
+};
+})();
+</script></main></body></html>

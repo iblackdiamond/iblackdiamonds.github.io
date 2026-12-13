@@ -1,0 +1,1 @@
+Upload blackdiamond-repair-check-v2.html to repository ROOT. Open https://iblackdiamond.github.io/iblackdiamonds.github.io/blackdiamond-repair-check-v2.html . Corrected false FAIL: probeAfterglow is exported as a normal function, not async. This is a static check, not kernel success.
