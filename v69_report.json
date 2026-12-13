@@ -1,0 +1,61 @@
+{
+  "scope": "offline static evidence only; no PS4/kernel execution",
+  "inputs": {
+    "starter": {
+      "entries": 19,
+      "kernel_size": 44040192,
+      "kernel_sha256": "02a24fef18c4993e0c5f1c5a22ea83114dab2d7fb32e7a0d63fce488d90f3563",
+      "elf64_little_endian": true
+    },
+    "p13": {
+      "entries": 11,
+      "jb_sha256": "1dedafdac7f8e3ba65128b0f550c61a4e869e7c8647872d00f5a49c29ccfdc54",
+      "offsets_sha256": "1044a807a5a757d5f81e8462d63011c8455b5aa129210d527b7fc1e802aca0af"
+    }
+  },
+  "checks": [
+    {
+      "name": "kernel ELF64 little-endian",
+      "pass": true
+    },
+    {
+      "name": "route controlled by afterglow query",
+      "pass": true
+    },
+    {
+      "name": "probe implementation referenced",
+      "pass": true
+    },
+    {
+      "name": "legacy kernel proof exists",
+      "pass": true
+    },
+    {
+      "name": "handoff log marker exists",
+      "pass": true
+    },
+    {
+      "name": "failure log marker exists",
+      "pass": true
+    },
+    {
+      "name": "14.04 firmware entry exists",
+      "pass": true
+    },
+    {
+      "name": "14.04 kernel explicitly disabled",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "No console access",
+    "No kernel read/write test",
+    "No verified exploit",
+    "No offsets synthesized"
+  ],
+  "notes": [
+    "P13 README describes device probing as read-only; this script does not independently establish its runtime safety.",
+    "Presence of routes/markers does not demonstrate that any stage was reached on PS4.",
+    "Kernel dump authenticity and function offsets are not established by this inspection."
+  ]
+}
