@@ -1,19 +1,15 @@
-BLACKDIAMOND 14.04 — AFTERGLOW TEST B ROUTE FIX V3
+BLACKDIAMOND — PS4 14.04 HARDWARE V5
 
-Ανέβασε τα 3 αρχεία στον ίδιο φάκελο clean-core-v1:
-  jb-g.js  (αντικατάσταση)
-  experimental-launch.html  (αντικατάσταση — cache bust)
-  hardware-test.html  (αντικατάσταση)
+Ανέβασε τα jb-g.js, experimental-launch.html, hardware-test.html στο clean-core-v1.
 
-Διατηρείς τα υπόλοιπα αρχεία (core.js, mem.js, afterglow-g.js κλπ.).
+TEST A: ελέγχει read1/write1 σε προσωρινό ArrayBuffer που ανήκει στη σελίδα.
+Συγκρίνει την τιμή με ανεξάρτητη JS Uint8Array, επαναφέρει το byte,
+και αναφέρει WEBKIT-RW-RESULT USERLAND_RW_VERIFIED μόνο αν όλα περάσουν.
+Αυτό δεν αποδεικνύει kernel R/W ούτε γενικευμένο arbitrary R/W.
 
-Άνοιξε: https://iblackdiamond.github.io/iblackdiamonds.github.io/clean-core-v1/hardware-test.html
-Πάτησε TEST B. Επιστροφή και Φόρτωση logs.
+TEST B: διατηρεί το υπάρχον Afterglow probe με mem=2.
+ΔΕΝ μεταφέρει ολόκληρη την upstream p39, ούτε προσθέτει kernel exploit.
+Η upstream p39 είναι διαφορετική έκδοση και απαιτεί πλήρη έλεγχο συμβατότητας.
 
-Τι αλλάζει:
-- Το ακριβές ?afterglow=probe παρακάμπτει ΜΟΝΟ το opt-in full-chain.
-- Το κανονικό full chain εξακολουθεί να απαιτεί unsafe_full=1.
-- Νέα logs: FW1404-PROBE-ROUTE, AG-HANDOFF, AG-PROBE-START, AG-PROBE-RETURN.
-- Επιστροφή από probe ΔΕΝ εμφανίζεται ως επιτυχία exploit.
-
-ΠΡΟΣΟΧΗ: το Afterglow probe εκτελεί πραγματικό κώδικα και μπορεί να παγώσει ή να επανεκκινήσει το PS4. Δεν έχει επιβεβαιωθεί kernel exploit ή kernel R/W.
+Ενδεχόμενος κίνδυνος: browser crash, PS4 reboot, memory error.
+Πρώτα TEST A μία φορά, μετά αν χρειάζεται TEST B.
