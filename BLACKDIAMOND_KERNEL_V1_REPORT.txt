@@ -1,0 +1,27 @@
+BLACKDIAMOND 14.04 — OFFLINE KERNEL AUDIT
+READ-ONLY: no exploit, no PS4 execution
+SHA256 02a24fef18c4993e0c5f1c5a22ea83114dab2d7fb32e7a0d63fce488d90f3563
+Kernel bytes: 44040192
+Offsets: 249376
+Symbols: 249289
+
+PASS ELF64 x86-64 header
+PASS Dump size matches offsets manifest
+PASS Dump size matches symbols manifest
+PASS Base address agrees
+PASS Offset count agrees
+PASS Symbol count agrees
+PASS Offset addresses consistent (low 32-bit)
+PASS Symbol addresses inside image (low 32-bit)
+PASS No duplicate file offsets
+PASS No duplicate symbol addresses
+PASS apm_clone string absent
+PASS dsp_clone string present
+PASS mixer_clone string present
+
+SUMMARY 13/13 checks
+Kernel patch signatures: NOT VERIFIED (no independent signature manifest supplied)
+Kernel R/W: NOT VERIFIED
+HEN: NOT VERIFIED
+NOTE: exported virtualAddress fields are low-32-bit; full 64-bit addresses must be reconstructed using the base.
+
