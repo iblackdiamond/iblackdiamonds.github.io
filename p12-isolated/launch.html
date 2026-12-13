@@ -68,6 +68,15 @@
         button.disabled = true;
         countdown.textContent = "Starting P12...";
         gate.style.display = "none";
+        // Enable the existing P12 log mode before loading jb-g.js.
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set("log", "1");
+          window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+          document.body.classList.add("log");
+        } catch (e) {
+          document.body.classList.add("log");
+        }
         var script = document.createElement("script");
         script.type = "module";
         script.src = "./jb-g.js?v=1404p12";
