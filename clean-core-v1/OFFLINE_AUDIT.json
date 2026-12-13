@@ -1,0 +1,97 @@
+{
+  "package": "BLACKDIAMOND CLEAN CORE V1",
+  "source": "BLACKDIAMOND_V64_MISSING_FILES_ONLY.zip / p12-isolated",
+  "scope": "PC source integrity and syntax; no PS4 execution",
+  "files": {
+    "afterglow-g.js": {
+      "bytes": 159317,
+      "sha256": "46d0ec8b6e1dbd8c41fa237516a8b9267e35ca2853994549bd41b24198e8d897"
+    },
+    "core.js": {
+      "bytes": 48459,
+      "sha256": "ca9f4676176f50bd46320bc7fc815c16e8f4c13289b00ac4a34b31e8d0301e8d"
+    },
+    "int64.js": {
+      "bytes": 2548,
+      "sha256": "611da6a52da5ecf970a3718ab2a4561d3992c655c55342d066d12a9a50554f34"
+    },
+    "jb-g.js": {
+      "bytes": 32080,
+      "sha256": "6b33c7c9b9de54ddb8ea50ebd78b01e064717a9a1db61755ce4d9af669fef965"
+    },
+    "mem.js": {
+      "bytes": 26703,
+      "sha256": "71f700963b0fd2da1fd877122561a343507eb71050451a376daaeaf4f71f1da0"
+    },
+    "ps4_offsets.js": {
+      "bytes": 18882,
+      "sha256": "1044a807a5a757d5f81e8462d63011c8455b5aa129210d527b7fc1e802aca0af"
+    },
+    "style.css": {
+      "bytes": 6470,
+      "sha256": "7715fb9eb029e15b82e0b1243af3b9c74274a30d53ce9c3f8efb5b9ad3ac44a3"
+    },
+    "launch.html": {
+      "bytes": 4256,
+      "sha256": "246aa5a2f641e65e22aa70fb7251ca671159d021e64ab777cc9d9029d6587099"
+    }
+  },
+  "checks": [
+    {
+      "file": "afterglow-g.js",
+      "check": "JavaScript parse only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "file": "core.js",
+      "check": "JavaScript parse only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "file": "int64.js",
+      "check": "JavaScript parse only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "file": "jb-g.js",
+      "check": "JavaScript parse only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "file": "mem.js",
+      "check": "JavaScript parse only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "file": "ps4_offsets.js",
+      "check": "JavaScript parse only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "14.04 firmware entry",
+      "passed": true,
+      "detail": "presence only, inherited offsets not verified"
+    },
+    {
+      "check": "14.04 kernel explicitly NONE",
+      "passed": true,
+      "detail": "kernel vector not verified"
+    },
+    {
+      "check": "probe export present",
+      "passed": true,
+      "detail": "source marker only"
+    },
+    {
+      "check": "handoff marker present",
+      "passed": true,
+      "detail": "source marker only"
+    }
+  ]
+}
