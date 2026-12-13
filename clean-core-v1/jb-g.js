@@ -422,8 +422,10 @@ let allDone = false,
     // V11: the upstream p39 diagnostic probe must not trigger the core.js
     // internal AUTO-RETRY-SCHEDULED loop. One attempt per page open.
     // Other routes (including TEST A) retain their previous attempt policy.
-    const P39_SINGLE_ATTEMPT = params.get("afterglow") === "probe" && params.get("p39") === "1";
-    const ATTEMPTS = P39_SINGLE_ATTEMPT ? 1 : Math.max(1, parseInt(params.get("attempts") || "8", 10) || 8);
+    const P39_BOUNDED = params.get("afterglow") === "probe" && params.get("p39") === "1";
+    // Two internal attempts at most, never automatic page reload. Core itself
+    // determines whether a retry is safe; this is only an upper bound.
+    const ATTEMPTS = P39_BOUNDED ? 2 : Math.max(1, parseInt(params.get("attempts") || "8", 10) || 8);
 
     const PRIMITIVE_ONLY = params.get("stop") === "primitive";
 
@@ -804,13 +806,13 @@ let allDone = false,
     };
     if (isP39Probe) {
       clearRetry();
-      mark("P39-STABILITY-GUARD", "auto-reload disabled; one attempt per page open");
+      mark("P39-STABILITY-GUARD", "auto-reload disabled; at most two internal attempts per page open");
     } else if (retryCount() > 0) {
       mark("AUTO-RELOAD-RESUME", "reload=" + retryCount() + "/" + RETRY_MAX);
     }
 
-    if (P39_SINGLE_ATTEMPT) {
-      mark("P39-CORE-ATTEMPT-LIMIT", "maxAttempts=1; core internal auto-retry disabled by ceiling");
+    if (P39_BOUNDED) {
+      mark("P39-CORE-ATTEMPT-LIMIT", "maxAttempts=2; no automatic page reload; safe retries only");
     }
     state("running the primitive...", "warn");
     await new Promise((r) => setTimeout(r, 0));
@@ -1235,7 +1237,17 @@ let allDone = false,
     try { if (mainArmed && mainMf && mainOrig && p) { p.write8(mainMf, mainOrig); mainArmed = false; } } catch (e) {}
     try { finishUI(false); } catch (e) {}
   } catch (eOuter) {
-    try { mark("JB-THREW", (eOuter && eOuter.message) || String(eOuter)); } catch (e) {}
+    try {
+      const message = (eOuter && eOuter.message) || String(eOuter);
+      mark("JB-THREW", message);
+      if (params.get("afterglow") === "probe" && params.get("p39") === "1") {
+        const reason = /attempt-ceiling/i.test(message) ? "WEBKIT_ATTEMPT_CEILING" :
+          /memory|allocation|out.of.memory|quota/i.test(message) ? "POSSIBLE_MEMORY_PRESSURE" :
+          /network|fetch|import|module/i.test(message) ? "MODULE_OR_NETWORK_FAILURE" :
+          "WEBKIT_OR_PROBE_EXCEPTION";
+        mark("P39-STOP-REASON", reason + "; kernel R/W NOT VERIFIED");
+      }
+    } catch (e) {}
     try { clearInterval(watchdog); } catch (e) {}
     // Put it on the television. A failure in the WebKit stage touched
     // NOTHING -- no apm unit spent, no kernel byte written. Reopening the

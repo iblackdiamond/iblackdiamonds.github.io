@@ -1,23 +1,14 @@
-BLACKDIAMOND — P39 SINGLE ATTEMPT V11 (PS4 14.04)
+BLACKDIAMOND PS4 14.04 — V12 BOUNDED DIAGNOSTICS
 
-ΤΙ ΔΙΟΡΘΩΘΗΚΕ
-Το V10 απενεργοποιούσε μόνο το page reload (retryBenign), ΟΧΙ τις
-εσωτερικές επαναλήψεις του core.js (AUTO-RETRY-SCHEDULED).
-Το V11 δίνει maxAttempts=1 στο establishPrimitive όταν afterglow=probe&p39=1.
-Το core.js έχει ήδη attempt ceiling και μετά από αποτυχία σταματά.
-Το TEST A παραμένει αμετάβλητο ως προς τη συμπεριφορά των προσπαθειών.
+Ανέβασε τα 4 αρχεία (jb-g.js, experimental-launch.html, hardware-test.html, p39-probe-v12.html) στο clean-core-v1. Δεν χρειάζεται να σβήσεις το p39-probe-v11.html.
 
-ΑΝΕΒΑΣΜΑ — ΜΕΣΑ ΣΤΟ clean-core-v1
-1. jb-g.js (αντικατάσταση)
-2. experimental-launch.html (αντικατάσταση, αμετάβλητο από V10)
-3. hardware-test.html (αντικατάσταση)
-4. p39-probe-v11.html (νέο)
-Μην διαγράψεις core.js, mem.js, int64.js, ps4_offsets.js ή afterglow-g.js.
+TEST A: ίδιος κώδικας και ίδιο URL με V11, 9 ελεγχόμενες θέσεις / 3 ArrayBuffers.
+TEST B: p39-probe-v12.html, μέχρι 2 εσωτερικές προσπάθειες του WebKit core ανά άνοιγμα, χωρίς αυτόματο page reload. Η εσωτερική ασφάλεια του core καθορίζει αν μια επανάληψη επιτρέπεται. Δεν υπάρχει εγγύηση αποφυγής σφάλματος μνήμης.
 
-ΕΛΕΓΧΟΣ
-Άνοιξε hardware-test.html?v=11, TEST B μία φορά.
-Αναμενόμενο: P39-CORE-ATTEMPT-LIMIT maxAttempts=1.
-Σε αποτυχία: CORE-GIVE-UP αντί για AUTO-RETRY-SCHEDULED.
-Είναι πιθανό να μην προχωρήσει το probe, επειδή υπάρχει μόνο μία απόπειρα.
-Το upstream p39 φορτώνεται απομακρυσμένα. Δεν υπάρχει kernel exploit/RW.
-Πιθανό crash, memory error ή reboot. Μην κάνεις επαναλαμβανόμενα tests.
+Logs: P39-CORE-ATTEMPT-LIMIT maxAttempts=2, P39-STOP-REASON όταν πετάξει εξαίρεση. Το dashboard διαχωρίζει preload, εκτέλεση probe και ολοκλήρωση. Πράσινη ένδειξη/φόρτωση δεν αποδεικνύει kernel exploit.
+
+URL: https://iblackdiamond.github.io/iblackdiamonds.github.io/clean-core-v1/hardware-test.html?v=12
+
+ΠΡΟΣΟΧΗ: το TEST B εκτελεί πειραματικό WebKit UAF / Afterglow probe και μπορεί να κολλήσει ή να επανεκκινήσει την κονσόλα. Αποθήκευσε την πρόοδο πρώτα. Μην το επαναλάβεις αυτόματα. Δεν υπάρχει επιβεβαιωμένο arbitrary userland R/W, kernel R/W ή jailbreak.
+
+Το upstream p39 φορτώνεται απομακρυσμένα από τον developer, δεν διανέμεται στο ZIP. Διατηρήθηκε ο υπάρχων κώδικας των άλλων modules.
