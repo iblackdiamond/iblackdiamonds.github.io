@@ -88,7 +88,7 @@ const SENT_HOME = (function () {
      or stepping back lands straight on it again. */
   setTimeout(function () {
     try {
-      location.replace("index.html");
+      location.replace("launch.html?log=1");
     } catch (e) {}
   }, 1500);
   return true;
@@ -1046,7 +1046,7 @@ let allDone = false,
       // without it the restored landing page would count down and run the
       // whole chain a second time on an already patched kernel.
       try {
-        history.replaceState(null, "", "index.html?afterglow=done");
+        history.replaceState(null, "", "launch.html?afterglow=done");
       } catch (e) {}
       // Stop here. Without this the host's own chain would still run
       // afterwards -- afterglow IS the kernel stage, not a prelude to one.
