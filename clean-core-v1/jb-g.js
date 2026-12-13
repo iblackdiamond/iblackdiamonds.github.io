@@ -514,6 +514,7 @@ let allDone = false,
         mark("WEBKIT-READ-VERIFIED", "owned ArrayBuffer byte matched independently; kernel R/W NOT implied");
         const changed = original ^ 0x5a;
         let attemptedWrite = false;
+        let restoreOk = false;
         try {
           attemptedWrite = true;
           pp.write1(target, changed);
@@ -533,10 +534,14 @@ let allDone = false,
           }
           if (bytes[23] !== original) {
             bytes[23] = original;
-            mark("WEBKIT-RESTORE-FALLBACK", "restored via JS-owned view");
+            rwVerified = false;
+            mark("WEBKIT-RESTORE-FALLBACK", "primitive restore failed; JS fallback used; result UNVERIFIED");
           }
         }
-        if (bytes[23] !== original) throw new Error("buffer restore verification failed");
+        if (bytes[23] !== original || pp.read1(target) !== original) {
+          rwVerified = false;
+          throw new Error("buffer restore verification failed");
+        }
       } catch (verifyError) {
         mark("WEBKIT-RW-UNVERIFIED", String(verifyError));
       }
@@ -545,6 +550,7 @@ let allDone = false,
       // These are userland-owned buffers, NOT arbitrary kernel addresses.
       let checked = 0;
       let multiOk = true;
+      let multiRestoreFailures = 0;
       const allocations = [new ArrayBuffer(96), new ArrayBuffer(160), new ArrayBuffer(256)];
       for (let b = 0; b < allocations.length; b++) {
         const view = new Uint8Array(allocations[b]);
@@ -566,8 +572,17 @@ let allDone = false,
               }
             } finally {
               try { pp.write1(addr, before); }
-              catch (restoreError) { mark("MULTI-RESTORE-ERROR", String(restoreError)); }
-              if (view[pos] !== before) view[pos] = before;
+              catch (restoreError) {
+                multiRestoreFailures++;
+                multiOk = false;
+                mark("MULTI-RESTORE-ERROR", String(restoreError));
+              }
+              if (view[pos] !== before) {
+                multiRestoreFailures++;
+                multiOk = false;
+                view[pos] = before;
+                mark("MULTI-RESTORE-FALLBACK", "buffer=" + b + " offset=" + pos + " primitive restore unverified");
+              }
             }
             if (view[pos] !== before || pp.read1(addr) !== before) {
               throw new Error("restore mismatch buffer=" + b + " offset=" + pos);
@@ -580,7 +595,7 @@ let allDone = false,
           break;
         }
       }
-      mark("WEBKIT-MULTI-RESULT", (multiOk && checked === 9 && rwVerified)
+      mark("WEBKIT-MULTI-RESULT", (multiOk && multiRestoreFailures === 0 && checked === 9 && rwVerified)
         ? "OWNED_MULTIBUFFER_RW_VERIFIED checks=9 buffers=3 (arbitrary R/W NOT proven)"
         : "UNVERIFIED checks=" + checked + " buffers=3");
 

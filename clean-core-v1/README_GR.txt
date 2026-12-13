@@ -1,17 +1,11 @@
-BLACKDIAMOND 14.04 — WEBKIT MULTIBUFFER HARDWARE V6
+BLACKDIAMOND 14.04 — RW INTEGRITY V7
 
-Ανέβασε τα jb-g.js, experimental-launch.html, hardware-test.html στο clean-core-v1.
+Στο clean-core-v1 αντικατέστησε: jb-g.js, experimental-launch.html, hardware-test.html.
 
-TEST A: ελέγχει read1/write1 σε 3 ανεξάρτητα, προσωρινά ArrayBuffer
-και 9 συνολικά byte positions. Κάθε write επαληθεύεται μέσω JS view
-και p.read1, και το αρχικό byte επαναφέρεται. Αποτέλεσμα:
-WEBKIT-MULTI-RESULT OWNED_MULTIBUFFER_RW_VERIFIED checks=9 buffers=3
-μόνο όταν περάσουν και οι 9 έλεγχοι μαζί με το αρχικό V5 test.
+Διορθώνει ένα πραγματικό κενό αξιοπιστίας του V6: η εναλλακτική επαναφορά byte μέσω JavaScript view δεν επιτρέπεται πλέον να μετρήσει ως επιτυχία primitive write/restore. Κάθε restoration error ακυρώνει το multi-buffer PASS.
 
-ΣΗΜΑΝΤΙΚΟ: Το αποτέλεσμα ΔΕΝ αποδεικνύει καθολικό arbitrary R/W,
-kernel read/write ή jailbreak. Ελέγχει μόνο μνήμη που ανήκει στη σελίδα.
+TEST A: ίδιος hardware έλεγχος 3 buffers/9 positions, με αυστηρότερη απόδειξη restore. Δεν αποδεικνύει arbitrary R/W εκτός των owned buffers.
 
-TEST B: παραμένει πειραματικό και δεν χρειάζεται να το τρέξεις.
-Η πλήρης upstream p39 ΔΕΝ έχει μεταφερθεί. Δεν υπάρχει νέο kernel exploit.
+TEST B: ΜΗΝ το τρέξεις προς το παρόν. Η Afterglow p39 δεν έχει ενσωματωθεί: χρειάζεται ξεχωριστή συγκριτική εξέταση συμβατότητας.
 
-Κίνδυνος: browser crash, επανεκκίνηση, memory error.
+Kernel exploit 14.04: ΟΧΙ επιβεβαιωμένο. Kernel R/W: ΟΧΙ υλοποιημένο.
