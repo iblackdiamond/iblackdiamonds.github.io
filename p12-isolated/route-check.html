@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKDIAMOND V68 - Route Check</title>
+<style>body{background:#101622;color:#e5edf7;font:17px Arial,sans-serif;max-width:780px;margin:25px auto;padding:16px}
+h1{font-size:26px}button,a.action{display:inline-block;background:#176ed4;color:white;border:0;border-radius:6px;padding:13px 18px;font:17px Arial,sans-serif;margin:8px 8px 8px 0}
+pre{background:#1b2635;border:1px solid #41536b;border-radius:5px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}
+.note{color:#f6cb81}</style></head>
+<body><h1>BLACKDIAMOND V68 - Route Check</h1>
+<p>Ασφαλής έλεγχος δρομολόγησης. Δεν εκτελεί exploit, syscalls ή kernel writes.</p>
+<button id="check">Check route &amp; files</button>
+<pre id="result">Πάτησε Check route &amp; files.</pre>
+<p class="note">Στο firmware 14.04 ο πίνακας offsets δηλώνει kernel=NONE. Η παρουσία κώδικα Afterglow δεν αποτελεί απόδειξη kernel R/W.</p>
+<p>Το προηγούμενο <code>?log=1</code> χωρίς <code>afterglow</code> επέλεγε την παλιά διαδρομή kernel offsets. Το <code>afterglow=probe</code> επιλέγει τη διαδρομή probe, αλλά αυτή είναι ενεργή πειραματική διαδικασία και μπορεί να παγώσει την κονσόλα.</p>
+<p>Για διαγνωστικό έλεγχο χωρίς εκτέλεση, χρησιμοποίησε μόνο το παραπάνω κουμπί.</p>
+<script>
+(function(){
+var out=document.getElementById("result");
+document.getElementById("check").onclick=function(){
+  var files=["jb-g.js","afterglow-g.js","ps4_offsets.js","launch.html"];
+  var results=["Firmware UA: "+navigator.userAgent,"Query currently: "+location.search,
+    "Expected active probe route: launch.html?log=1&afterglow=probe",
+    "Expected legacy route: launch.html?log=1 (kernel-table proof may fail)"];
+  var pending=files.length;
+  files.forEach(function(name){
+    var xhr=new XMLHttpRequest();
+    xhr.open("GET",name+"?v68="+Date.now(),true);
+    xhr.onreadystatechange=function(){
+      if(xhr.readyState!==4)return;
+      var ok=xhr.status===200;
+      results.push((ok?"HTTP 200 ":"HTTP "+xhr.status+" ")+name);
+      if(ok&&name==="jb-g.js"){
+        results.push("Afterglow route selector: "+(xhr.responseText.indexOf('const OWN_KERNEL_STAGE = !!params.get("afterglow")')>=0?"PRESENT":"NOT FOUND"));
+        results.push("Probe call: "+(xhr.responseText.indexOf("probeAfterglow")>=0?"PRESENT":"NOT FOUND"));
+      }
+      if(ok&&name==="ps4_offsets.js"){
+        results.push("14.04 kernel=NONE: "+(xhr.responseText.indexOf("kernel=NONE")>=0?"DECLARED":"NOT FOUND"));
+      }
+      pending--;
+      if(pending===0)results.push("DONE: source checks only. Kernel R/W NOT VERIFIED.");
+      out.textContent=results.join("\n");
+    };
+    xhr.onerror=function(){results.push("NETWORK ERROR "+name);pending--;out.textContent=results.join("\n");};
+    xhr.send();
+  });
+  out.textContent=results.join("\n");
+};
+})();
+</script></body></html>
