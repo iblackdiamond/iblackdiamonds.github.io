@@ -477,11 +477,13 @@ let allDone = false,
 
       mark(
         "PRIMITIVE-ONLY",
-        primitiveOk ? "PASS" : "FAIL",
+        primitiveOk
+          ? "BASE-ALIGN-ONLY (arbitrary read/write NOT verified)"
+          : "FAIL (module base alignment)",
       );
 
       allDone = true;
-      finishUI(primitiveOk);
+      finishUI(false); // Do not display success for alignment-only evidence.
       return;
     }
 
@@ -670,7 +672,7 @@ let allDone = false,
         pairStatus.promoted +
         "   (promotion off: the 137 MB stays pinned)",
     );
-    mark("PRIMITIVE-OK", "");
+    mark("PRIMITIVE-CARRIER-INSTALLED", "memory read/write NOT independently verified");
 
     const cell = p.leakval(Math.expm1);
     const nativeFn = p.read8(
@@ -710,6 +712,8 @@ let allDone = false,
       )
     )
       return;
+
+    mark("MODULE-BASE-ALIGN-OK", "alignment check only; arbitrary R/W NOT verified");
 
     const G = {};
     const GAD = [
