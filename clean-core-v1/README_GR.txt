@@ -1,14 +1,19 @@
-BLACKDIAMOND PS4 14.04 — V12 BOUNDED DIAGNOSTICS
+BLACKDIAMOND V13 — ΕΛΕΓΧΟΣ ΚΩΔΙΚΑ ΚΑΙ ΔΙΑΓΝΩΣΗ
 
-Ανέβασε τα 4 αρχεία (jb-g.js, experimental-launch.html, hardware-test.html, p39-probe-v12.html) στο clean-core-v1. Δεν χρειάζεται να σβήσεις το p39-probe-v11.html.
+Περιεχόμενα: jb-g.js, experimental-launch.html, hardware-test.html, p39-probe-v13.html.
+Ανέβασε και τα τέσσερα στο clean-core-v1 του GitHub Pages.
+Άνοιξε: https://iblackdiamond.github.io/iblackdiamonds.github.io/clean-core-v1/hardware-test.html?v=13
 
-TEST A: ίδιος κώδικας και ίδιο URL με V11, 9 ελεγχόμενες θέσεις / 3 ArrayBuffers.
-TEST B: p39-probe-v12.html, μέχρι 2 εσωτερικές προσπάθειες του WebKit core ανά άνοιγμα, χωρίς αυτόματο page reload. Η εσωτερική ασφάλεια του core καθορίζει αν μια επανάληψη επιτρέπεται. Δεν υπάρχει εγγύηση αποφυγής σφάλματος μνήμης.
+Διορθώσεις:
+- Αλλαγή module cache version στο experimental-launch.html από v9 σε v13.
+- Στο TEST B maxAttempts=1..2 (πάντα <=2), χωρίς αυτόματη ανανέωση.
+- Στα logs εμφανίζεται το ενεργό προφίλ mem και το πραγματικό όριο προσπαθειών.
+- Το TEST A παραμένει αμετάβλητο.
+- Το TEST B έχει δύο χωριστές διαδρομές: προεπιλογή mem=2 και ΠΡΟΑΙΡΕΤΙΚΗ σύγκριση mem=0.
+- Η σύγκριση mem=0 έχει μεγαλύτερη εκτιμώμενη κατανάλωση μνήμης και ενδεχόμενο crash.
+- Η αναφορά επισημαίνει ότι το αποθηκευμένο log μπορεί να είναι παλιότερο.
 
-Logs: P39-CORE-ATTEMPT-LIMIT maxAttempts=2, P39-STOP-REASON όταν πετάξει εξαίρεση. Το dashboard διαχωρίζει preload, εκτέλεση probe και ολοκλήρωση. Πράσινη ένδειξη/φόρτωση δεν αποδεικνύει kernel exploit.
-
-URL: https://iblackdiamond.github.io/iblackdiamonds.github.io/clean-core-v1/hardware-test.html?v=12
-
-ΠΡΟΣΟΧΗ: το TEST B εκτελεί πειραματικό WebKit UAF / Afterglow probe και μπορεί να κολλήσει ή να επανεκκινήσει την κονσόλα. Αποθήκευσε την πρόοδο πρώτα. Μην το επαναλάβεις αυτόματα. Δεν υπάρχει επιβεβαιωμένο arbitrary userland R/W, kernel R/W ή jailbreak.
-
-Το upstream p39 φορτώνεται απομακρυσμένα από τον developer, δεν διανέμεται στο ZIP. Διατηρήθηκε ο υπάρχων κώδικας των άλλων modules.
+ΜΗΝ εκτελείς τις δύο δοκιμές TEST B διαδοχικά χωρίς να ελέγξεις τα αποτελέσματα.
+Το p39 φορτώνεται απομακρυσμένα από τον developer, δεν περιλαμβάνεται στο ZIP.
+Καμία επιβεβαίωση arbitrary WebKit R/W ή kernel exploit / kernel R/W.
+Η στατική επικύρωση δεν υποκαθιστά δοκιμή σε PS4.

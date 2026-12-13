@@ -419,13 +419,11 @@ let allDone = false,
     // simply repeated. About one in three lands, so a low ceiling gives up on
     // a page that would have worked; this one puts that failure well under a
     // tenth of a percent.
-    // V11: the upstream p39 diagnostic probe must not trigger the core.js
-    // internal AUTO-RETRY-SCHEDULED loop. One attempt per page open.
-    // Other routes (including TEST A) retain their previous attempt policy.
+    // V13: bound probe retries while preserving the original TEST A policy.
+    // A retry is not proof of success; the page never auto-reloads for p39.
     const P39_BOUNDED = params.get("afterglow") === "probe" && params.get("p39") === "1";
-    // Two internal attempts at most, never automatic page reload. Core itself
-    // determines whether a retry is safe; this is only an upper bound.
-    const ATTEMPTS = P39_BOUNDED ? 2 : Math.max(1, parseInt(params.get("attempts") || "8", 10) || 8);
+    // Explicitly cap probe attempts at 2 regardless of query arguments.
+    const ATTEMPTS = P39_BOUNDED ? Math.min(2, Math.max(1, parseInt(params.get("attempts") || "2", 10) || 2)) : Math.max(1, parseInt(params.get("attempts") || "8", 10) || 8);
 
     const PRIMITIVE_ONLY = params.get("stop") === "primitive";
 
@@ -812,7 +810,7 @@ let allDone = false,
     }
 
     if (P39_BOUNDED) {
-      mark("P39-CORE-ATTEMPT-LIMIT", "maxAttempts=2; no automatic page reload; safe retries only");
+      mark("P39-CORE-ATTEMPT-LIMIT", "maxAttempts=" + ATTEMPTS + "; no automatic page reload; profile=" + (params.get("mem") || "0") + "; bounded internal retries");
     }
     state("running the primitive...", "warn");
     await new Promise((r) => setTimeout(r, 0));
