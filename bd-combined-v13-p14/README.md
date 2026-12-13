@@ -1,0 +1,1 @@
+BLACKDIAMOND combined test
