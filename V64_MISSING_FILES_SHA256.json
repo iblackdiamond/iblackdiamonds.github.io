@@ -1,0 +1,23 @@
+{
+  "repository": "iblackdiamond/iblackdiamonds.github.io",
+  "tree_sha": "4c68ad2dbbaaee596efdabf84c7d2346ea9c23fb",
+  "scope": "files missing from GitHub main per 2026-12-13 tree, plus audit",
+  "sha256": {
+    "README_V62.md": "cf8a479fe59c3dc6f4486ded10ad9b2abe5c539f3f642cb74f93804ba6df9653",
+    "README_V64_REPO_AUDIT.md": "f634c0b489cb0d9ce3cf1b46b5ec8867195b65858568a7997c5957c4738b5cac",
+    "RESEARCH_FINDINGS.md": "ad0e25d22d1719f79b274012c3ea85bd2285353b45bad84b723307973602993f",
+    "bd62-diagnostics.html": "f811274fc0bdf10d5fdadc319268976a56e12f09d1fdf9255134895b563734fc",
+    "bd62_audit.py": "4d0559291a2f396229e796a0f0610a7ccf7a539cae1885f441dc7e7f1d5e1d7e",
+    "bd62_audit_report.json": "23dadccb936c8eb261a6e9b6110bbbd58f08185059798a54fd076e36321281c0",
+    "p12-isolated/README-TESTERS.txt": "324e9b76675cc2acbf8783cafacbec1b58481b3e9640403e20cd426a57b05369",
+    "p12-isolated/afterglow-g.js": "46d0ec8b6e1dbd8c41fa237516a8b9267e35ca2853994549bd41b24198e8d897",
+    "p12-isolated/core.js": "ca9f4676176f50bd46320bc7fc815c16e8f4c13289b00ac4a34b31e8d0301e8d",
+    "p12-isolated/int64.js": "611da6a52da5ecf970a3718ab2a4561d3992c655c55342d066d12a9a50554f34",
+    "p12-isolated/jb-g.js": "6b33c7c9b9de54ddb8ea50ebd78b01e064717a9a1db61755ce4d9af669fef965",
+    "p12-isolated/launch.html": "246aa5a2f641e65e22aa70fb7251ca671159d021e64ab777cc9d9029d6587099",
+    "p12-isolated/mem.js": "71f700963b0fd2da1fd877122561a343507eb71050451a376daaeaf4f71f1da0",
+    "p12-isolated/ps4_offsets.js": "1044a807a5a757d5f81e8462d63011c8455b5aa129210d527b7fc1e802aca0af",
+    "p12-isolated/style.css": "7715fb9eb029e15b82e0b1243af3b9c74274a30d53ce9c3f8efb5b9ad3ac44a3",
+    "tests/test_bd62.py": "738bf596454ac0c6f0d8724e624b4535dc47acd7926634d7e50019034a6438b4"
+  }
+}

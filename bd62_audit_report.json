@@ -1,0 +1,63 @@
+{
+  "tool": "BLACKDIAMOND V62",
+  "input": "/mnt/data/PS4 14.04 Jailbreak Starter Pack.zip",
+  "scope": "offline ZIP metadata and kernel ELF audit",
+  "checks": {
+    "elf64_x86_64": true,
+    "gzip_identical": true,
+    "kernel_sha256_matches_expected": true,
+    "zip_crc_ok": true
+  },
+  "warnings": [
+    "offsets.json virtualAddress values appear truncated to 32 bits; do not use as 64-bit addresses"
+  ],
+  "archive": {
+    "entries": 19,
+    "crc_bad_member": null
+  },
+  "kernel": {
+    "size": 44040192,
+    "sha256": "02a24fef18c4993e0c5f1c5a22ea83114dab2d7fb32e7a0d63fce488d90f3563",
+    "sha256_matches_expected": true,
+    "load_segments": [
+      {
+        "file_offset": "0x0",
+        "virtual_address": "0xffffffffca688000",
+        "file_size": 13625736,
+        "mem_size": 13625736,
+        "flags": 5
+      },
+      {
+        "file_offset": "0xd20000",
+        "virtual_address": "0xffffffffcbba8000",
+        "file_size": 6317712,
+        "mem_size": 20007664,
+        "flags": 6
+      }
+    ]
+  },
+  "offsets": {
+    "declared_count": 249376,
+    "actual_count": 249376,
+    "count_matches": true,
+    "unique_file_offsets": 249376,
+    "duplicate_file_offsets": 0,
+    "out_of_bounds_or_invalid": 0,
+    "virtual_address_mismatches": 249376,
+    "match_low_32_bits_only": 249376
+  },
+  "symbols": {
+    "declared_count": 249289,
+    "actual_count": 249289,
+    "count_matches": true,
+    "synthetic_name_sample": [
+      "sub_ca688192",
+      "sub_ca6881d5",
+      "sub_ca688390",
+      "sub_ca688391",
+      "sub_ca688394"
+    ],
+    "named_count": 0
+  },
+  "conclusion": "Research data only. No kernel read/write, exploit, HEN, or hardware success is inferred."
+}
