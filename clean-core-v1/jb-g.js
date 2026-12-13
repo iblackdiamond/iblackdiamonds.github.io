@@ -419,7 +419,11 @@ let allDone = false,
     // simply repeated. About one in three lands, so a low ceiling gives up on
     // a page that would have worked; this one puts that failure well under a
     // tenth of a percent.
-    const ATTEMPTS = Math.max(1, parseInt(params.get("attempts") || "8", 10) || 8);
+    // V11: the upstream p39 diagnostic probe must not trigger the core.js
+    // internal AUTO-RETRY-SCHEDULED loop. One attempt per page open.
+    // Other routes (including TEST A) retain their previous attempt policy.
+    const P39_SINGLE_ATTEMPT = params.get("afterglow") === "probe" && params.get("p39") === "1";
+    const ATTEMPTS = P39_SINGLE_ATTEMPT ? 1 : Math.max(1, parseInt(params.get("attempts") || "8", 10) || 8);
 
     const PRIMITIVE_ONLY = params.get("stop") === "primitive";
 
@@ -805,6 +809,9 @@ let allDone = false,
       mark("AUTO-RELOAD-RESUME", "reload=" + retryCount() + "/" + RETRY_MAX);
     }
 
+    if (P39_SINGLE_ATTEMPT) {
+      mark("P39-CORE-ATTEMPT-LIMIT", "maxAttempts=1; core internal auto-retry disabled by ceiling");
+    }
     state("running the primitive...", "warn");
     await new Promise((r) => setTimeout(r, 0));
 

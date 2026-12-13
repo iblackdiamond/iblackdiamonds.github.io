@@ -1,0 +1,12 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BLACKDIAMOND p39 probe V11</title><style>body{background:#10141c;color:#eee;font:17px Arial;padding:20px;max-width:760px;margin:auto}a{color:#a7cbff}pre{white-space:pre-wrap;background:#222d3b;padding:15px}</style></head><body><h2>BLACKDIAMOND 14.04 — Afterglow p39 Probe V11</h2><p>Πειραματικό probe. Δεν εκτελεί full chain ή kernel writes. Μπορεί να κολλήσει/επανεκκινήσει το PS4. Ο κώδικας p39 φορτώνεται από τον developer, όχι από το GitHub μας.</p><pre id="status">LOADING p39...</pre><script type="module">
+const status=document.getElementById('status');
+try {
+ const mod=await import('https://idntusemodz.github.io/14.04-Webkit-Testing/probe/afterglow-g.js?v=1404p39');
+ if(typeof mod.probeAfterglow!=='function')throw new Error('p39 probe export missing');
+ globalThis.__bdPreloadedP39=mod;
+ status.textContent='P39-PRELOAD-OK — starting probe; kernel R/W NOT VERIFIED';
+ // A same-document module import preserves the preloaded object and avoids
+ // any post-exploit dynamic network import.
+ await import('./jb-g.js?v=1404p39probev11');
+} catch(e) {status.textContent='P39-LOAD-FAIL: '+String(e)+' — no probe started';}
+</script><div id="ramBox"></div><div id="spin"></div><div id="msg"></div><div id="state"></div><pre id="out"></pre></body></html>
