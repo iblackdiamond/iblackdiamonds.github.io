@@ -1,18 +1,16 @@
-BLACKDIAMOND V65 — SOURCE-BASED SAFE AUDIT (2026-12-13)
+BLACKDIAMOND V67 — SAFE KERNEL STAGE CHECK
 
-CONFIRMED from the V64 P12 source package:
-- jb-g.js host kernel-table guard uses NEED_K only when afterglow is absent.
-- 14.04 entry in ps4_offsets.js inherits 14.00 userland fields and explicitly says kernel=NONE.
-- The reported PROOF-FAIL is expected on a bare P12 launch without ?afterglow=...; it is not evidence that adding fake k_* fields will make a kernel exploit work.
-- Static HTTP 200 tests confirm availability, not kernel functionality.
+UPLOAD ONLY:
+  p12-isolated/kernel-stage-check.html
 
-INSTALL: upload ONLY p12-isolated/offset-audit.html to the matching GitHub directory.
-DO NOT replace jb-g.js, afterglow-g.js, ps4_offsets.js, or launch.html.
+GitHub destination:
+  iblackdiamond/iblackdiamonds.github.io / p12-isolated/
 
-BROWSER: https://iblackdiamond.github.io/iblackdiamonds.github.io/p12-isolated/offset-audit.html
-Click Run audit, take photo of result. No exploit is executed.
+After commit open on PS4:
+  https://iblackdiamond.github.io/iblackdiamonds.github.io/p12-isolated/kernel-stage-check.html
 
-PC OFFLINE: python audit_p12.py PATH_TO_P12_FOLDER
-TESTS: python -m unittest discover -s tests -v
+Press "Check Kernel Stage (static)" and photograph the output.
+Optional: paste logs from a PREVIOUS P12 run to classify AG-HANDOFF / AG-FAIL.
 
-No exploit or kernel R/W claims. No invented offsets. No console tests run.
+This page DOES NOT run the exploit or verify kernel R/W.
+It does not replace launch.html, jb-g.js, afterglow-g.js or ps4_offsets.js.
