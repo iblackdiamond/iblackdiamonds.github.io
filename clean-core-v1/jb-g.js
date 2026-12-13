@@ -1163,7 +1163,16 @@ let allDone = false,
       mark("AG-HANDOFF", "afterglow module pre-loaded, handing off");
       let agOk = false;
       try {
-        const ag = afterglowModule;
+        // V9: p39 is preloaded before the primitive begins. Do not fetch it
+        // dynamically after memory manipulation: the PS4 network stack may hang.
+        const ag = (params.get("afterglow") === "probe" && params.get("p39") === "1")
+          ? globalThis.__bdPreloadedP39 : afterglowModule;
+        if (!ag || typeof ag.probeAfterglow !== "function") {
+          throw new Error("P39_NOT_PRELOADED: stop before running probe");
+        }
+        if (params.get("afterglow") === "probe" && params.get("p39") === "1") {
+          mark("P39-PRELOADED", "upstream p39 module selected; kernel R/W NOT VERIFIED");
+        }
         // Exactly what afterglow reaches for, counted rather than guessed.
         const agCtx = {
           p: p, callAddr: callAddr, bufAddr: bufAddr, errno: errno,
