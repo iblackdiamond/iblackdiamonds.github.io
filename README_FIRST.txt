@@ -1,18 +1,31 @@
-BLACKDIAMOND V69 — OFFLINE RESEARCH AUDIT
+BLACKDIAMOND — CONSOLIDATED FIX (P12)
 
-This package DOES NOT create or execute a kernel exploit.
-It inspects the two supplied archives without executing their code.
+BASED ON YOUR ACTUAL REPOSITORY ZIP (3), NOT A GENERIC TEMPLATE.
 
-Windows:
-  py v69_offline_audit.py "PS4 14.04 Jailbreak Starter Pack(1).zip" "afterglow-1404-probe-testers-p13(1).zip"
+UPLOAD THESE TWO FILES INTO THE EXISTING p12-isolated/ DIRECTORY:
+  launch.html   (REPLACE)
+  jb-g.js       (REPLACE)
 
-The two ZIPs must be alongside the script, or provide full paths.
-The output is v69_report.json.
+Do not replace any other P12 file. Keep original backup ZIP.
 
-Results from supplied archives: 8/8 static checks passed.
-This means only that expected files, declarations, and route markers exist.
-The P13 source explicitly declares kernel=NONE for 14.04.
-The P13 README's read-only safety claim is not a hardware validation.
-Kernel R/W is NOT VERIFIED. No kernel offsets were synthesized.
+PS4 URL AFTER COMMIT:
+https://iblackdiamond.github.io/iblackdiamonds.github.io/p12-isolated/launch.html
 
-No GitHub upload is needed for this offline package.
+1) Click 1. ΕΛΕΓΧΟΣ ΑΡΧΕΙΩΝ. Six HTTP checks and route markers must pass.
+2) Optional active hardware test: click 2. START AFTERGLOW PROBE.
+   This is a REAL experimental probe; may freeze/restart PS4.
+   No automatic exploit execution. No forced retry.
+3) Screenshot the actual logs; do not infer kernel R/W from HTTP PASS.
+
+What was actually fixed:
+- Your old launcher had no explicit route selector; bare ?log=1 reached legacy
+  kernel-table-present proof and failed.
+- Your jb-g.js redirected to p12-isolated/index.html, missing from the ZIP.
+- Its post-run history marker also targeted that missing file.
+
+What was NOT fixed:
+- No new kernel exploit or verified kernel offsets for 14.04.
+- Existing P13 is NOT automatically merged into P12; that would be unsafe.
+- Static PASS does NOT prove WebKit, Afterglow or kernel R/W execution.
+
+This package intentionally has ONE PS4 page instead of separate V67-V69 tests.

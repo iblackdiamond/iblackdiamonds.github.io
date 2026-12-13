@@ -1,0 +1,29 @@
+{
+  "source": "iblackdiamonds.github.io-main (3).zip",
+  "repository_entries": 143,
+  "checks": {
+    "p12_jb_present": true,
+    "p12_launch_present": true,
+    "p12_index_absent": true,
+    "legacy_offset_guard": true,
+    "afterglow_route": true,
+    "afterglow_probe_call": true,
+    "firmware_1404": true,
+    "kernel_none_declaration": true,
+    "redirect_target_exists_after_patch": true,
+    "static_preflight_requires_six_files": true
+  },
+  "changes": [
+    "launch.html replaced with explicit two-step manual preflight + probe, never auto-starts",
+    "jb-g.js redirect from missing index.html to existing launch.html",
+    "jb-g.js history replaceState points to launch.html?afterglow=done, prevents accidental auto-retry",
+    "No exploit logic, offsets, or payloads changed"
+  ],
+  "limitations": [
+    "Static verification only",
+    "No hardware execution performed",
+    "No kernel read/write verification",
+    "P13 and kernel dump not merged into existing exploit code",
+    "Probe may crash or freeze PS4"
+  ]
+}
