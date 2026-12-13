@@ -57,7 +57,7 @@ const FROM_LANDING = (function () {
     const here = location.pathname.replace(/[^/]*$/, "");
     if (cameFrom !== here) return false;
     const file = r.pathname.slice(cameFrom.length);
-    return file === "" || file === "index.html";
+    return file === "" || file === "index.html" || file === "blackdiamond-clean-core-v1.html";
   } catch (e) {
     return false;
   }
