@@ -1,0 +1,23 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BLACKDIAMOND 14.04 — Hardware Evidence</title><style>body{background:#10141c;color:#f2f4f9;font:16px Arial,sans-serif;max-width:780px;margin:20px auto;padding:18px}a,button{display:inline-block;background:#2852aa;color:white;padding:13px;border:0;border-radius:6px;margin:5px;text-decoration:none;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#202936;padding:13px}small{color:#bac7d9}section{border:1px solid #3c4658;padding:12px;margin:12px 0;border-radius:7px}b{color:#a7cbff}</style></head><body><h2>💎 BLACKDIAMOND 14.04 — ONLINE HARDWARE TEST V13</h2><p>Δύο πραγματικές διαδρομές δοκιμής. Καμία δεν ενεργοποιεί <code>unsafe_full=1</code> ή kernel write.</p><section><b>TEST A — WebKit R/W + strict restoration verification</b><p>Δοκιμάζει read/write σε 3 ανεξάρτητα ArrayBuffer, 9 θέσεις συνολικά, με επαλήθευση και επαναφορά. Δεν αγγίζει kernel.</p><a href="experimental-launch.html?log=1&amp;stop=primitive&amp;bdtest=v7">Εκκίνηση TEST A</a></section><section><b>TEST B — Upstream p39 probe (remote preload, bounded WebKit attempts)</b><p>Προσπάθεια WebKit και στη συνέχεια υπάρχον Afterglow kernel-interface probe. Προεπιλογή mem=2 (μικρότερη εκτιμώμενη χρήση heap, χωρίς εγγύηση αξιοπιστίας). Περιορίζεται σε το πολύ δύο εσωτερικές προσπάθειες WebKit ανά άνοιγμα και χωρίς αυτόματο reload. Μπορεί να κολλήσει ή να επανεκκινήσει το PS4.</p><a href="p39-probe-v13.html?log=1&amp;afterglow=probe&amp;mem=2&amp;p39=1&amp;attempts=2&amp;bdtest=v13">TEST B — συντηρητικό mem=2</a><p><strong>Προαιρετική σύγκριση, όχι ταυτόχρονα:</strong> το mem=0 χρησιμοποιεί σημαντικά μεγαλύτερο heap (περίπου 42 MB έναντι 7.4 MB εκτίμησης της σελίδας) και μπορεί να προκαλέσει σφάλμα μνήμης ή επανεκκίνηση. Δεν είναι προεπιλεγμένο.</p><a href="p39-probe-v13.html?log=1&amp;afterglow=probe&amp;mem=0&amp;p39=1&amp;attempts=2&amp;bdtest=v13-compare">TEST B — σύγκριση mem=0 (αυξημένος κίνδυνος)</a></section><section><b>Αποτελέσματα πραγματικής εκτέλεσης</b><p><button id="refresh">Φόρτωση logs</button><button id="clear">Καθαρισμός</button></p><pre id="report">Δεν έχουν φορτωθεί logs.</pre><pre id="raw"></pre></section><small>Αποθήκευσε την πρόοδο στην κονσόλα πριν το test. Αν ο browser κολλήσει, δεν θα υπάρξει απαραίτητα τελικό log. Τα logs μένουν μόνο στο ίδιο browser/origin, δεν αποστέλλονται αυτόματα.</small><script>
+(function(){
+var report=document.getElementById('report'),raw=document.getElementById('raw');
+function show(){
+ var log='',when='';try{log=localStorage.getItem('bd1404.online.lastlog')||'';when=localStorage.getItem('bd1404.online.lasttime')||''}catch(e){report.textContent='STORAGE_UNAVAILABLE: '+e;return}
+ if(!log){report.textContent='NOT TESTED: δεν υπάρχει αποθηκευμένο πραγματικό log.';raw.textContent='';return}
+ var has=function(re){return re.test(log)};
+ var carrier=has(/PRIMITIVE-CARRIER-INSTALLED|PRIMITIVE-ONLY|BASE-ALIGN-ONLY/i);
+ var rw=has(/WEBKIT-RW-RESULT USERLAND_RW_VERIFIED/);
+ var handoff=has(/AG-HANDOFF/),probe=has(/AG-PROBE-START|probe\s+(?:dev|ioctl|census|UDP|VERDICT)/i);
+ var finished=has(/AG-PROBE-RETURN|AG-RESULT|AG-PROBE-END/i);
+ var ceiling=has(/attempt-ceiling|P39-STOP-REASON\s+WEBKIT_ATTEMPT_CEILING/i);
+ var memory=has(/not enough free system memory|out.of.memory|POSSIBLE_MEMORY_PRESSURE/i);
+ var preload=has(/P39-PRELOAD-OK/);
+ var errors=log.split(/\r?\n/).filter(function(x){return /PROOF-FAIL|AG-FAIL|ERROR|THREW|BLOCKED|ENODEV|EINVAL|EBUSY|panic/i.test(x)}).slice(-25);
+ report.textContent='Last log: '+when+'\nΣημείωση: το log είναι το τελευταίο αποθηκευμένο, όχι υποχρεωτικά της τρέχουσας δοκιμής.\n'+'\nWebKit carrier: '+(carrier?'OBSERVED (όχι απόδειξη arbitrary R/W)':'NOT VERIFIED')+'\nWebKit userland R/W: '+(rw?'VERIFIED on owned buffer (not arbitrary global R/W)':'NOT VERIFIED')+'\nAfterglow handoff: '+(handoff?'OBSERVED':'NOT OBSERVED')+'\nKernel interface probe: '+(probe?'OBSERVED':'NOT OBSERVED')+'\nKernel exploit: UNAVAILABLE / NOT VERIFIED\nKernel read: NOT IMPLEMENTED\nKernel write: NOT IMPLEMENTED\n\nError lines ('+errors.length+'):\n'+(errors.join('\n')||'Καμία αναγνωρισμένη· δεν αποδεικνύει επιτυχία.')+'\n\nΤο log είναι διάγνωση, όχι απόδειξη kernel R/W.';
+ raw.textContent=log;
+}
+document.getElementById('refresh').onclick=show;
+document.getElementById('clear').onclick=function(){try{localStorage.removeItem('bd1404.online.lastlog');localStorage.removeItem('bd1404.online.lasttime')}catch(e){}show()};
+show();
+})();
+</script></body></html>
