@@ -57,7 +57,7 @@ const FROM_LANDING = (function () {
     const here = location.pathname.replace(/[^/]*$/, "");
     if (cameFrom !== here) return false;
     const file = r.pathname.slice(cameFrom.length);
-    return file === "" || file === "index.html";
+    return file === "" || file === "index.html" || file === "blackdiamond-clean-core-v1.html";
   } catch (e) {
     return false;
   }
@@ -88,7 +88,7 @@ const SENT_HOME = (function () {
      or stepping back lands straight on it again. */
   setTimeout(function () {
     try {
-      location.replace("launch.html?log=1");
+      location.replace("blackdiamond-clean-core-v1.html");
     } catch (e) {}
   }, 1500);
   return true;
@@ -477,14 +477,32 @@ let allDone = false,
 
       mark(
         "PRIMITIVE-ONLY",
-        primitiveOk ? "PASS" : "FAIL",
+        primitiveOk
+          ? "BASE-ALIGN-ONLY (arbitrary read/write NOT verified)"
+          : "FAIL (module base alignment)",
       );
 
       allDone = true;
-      finishUI(primitiveOk);
+      finishUI(false); // Do not display success for alignment-only evidence.
       return;
     }
 
+
+    // Firmware 14.04: no verified kernel R/W vector.
+    // Full-chain execution is a deliberate opt-in, never an automatic launch.
+    // The ?stop=primitive research path above remains available separately.
+    if (fwKey === "14.04") {
+      if (params.get("unsafe_full") !== "1") {
+        mark("FW1404-EXPLICIT-OPT-IN-REQUIRED",
+          "full chain is experimental; add unsafe_full=1 only if you accept crash/reboot risk");
+        state("14.04 experimental full chain requires explicit opt-in", "warn");
+        allDone = true;
+        finishUI(false);
+        return;
+      }
+      mark("FW1404-EXPERIMENTAL-UNBLOCKED",
+        "explicit user opt-in; kernel R/W NOT VERIFIED; crash/reboot possible");
+    }
 
     const DO_JB = params.get("jb") !== "0";
     const DO_PATCH = params.get("patch") !== "0";
@@ -670,7 +688,7 @@ let allDone = false,
         pairStatus.promoted +
         "   (promotion off: the 137 MB stays pinned)",
     );
-    mark("PRIMITIVE-OK", "");
+    mark("PRIMITIVE-CARRIER-INSTALLED", "memory read/write NOT independently verified");
 
     const cell = p.leakval(Math.expm1);
     const nativeFn = p.read8(
@@ -710,6 +728,8 @@ let allDone = false,
       )
     )
       return;
+
+    mark("MODULE-BASE-ALIGN-OK", "alignment check only; arbitrary R/W NOT verified");
 
     const G = {};
     const GAD = [
@@ -1046,7 +1066,7 @@ let allDone = false,
       // without it the restored landing page would count down and run the
       // whole chain a second time on an already patched kernel.
       try {
-        history.replaceState(null, "", "launch.html?afterglow=done");
+        history.replaceState(null, "", "blackdiamond-clean-core-v1.html?afterglow=done");
       } catch (e) {}
       // Stop here. Without this the host's own chain would still run
       // afterwards -- afterglow IS the kernel stage, not a prelude to one.
