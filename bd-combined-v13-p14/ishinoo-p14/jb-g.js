@@ -1034,6 +1034,8 @@ let allDone = false,
          the exploit setup trashed the C++ networking layer. */
       mark("AG-HANDOFF", "afterglow module pre-loaded, handing off");
       let agOk = false;
+      let agProbeMode = params.get("afterglow") === "probe";
+      let agProbeResult = null;
       try {
         const ag = afterglowModule;
         // Exactly what afterglow reaches for, counted rather than guessed.
@@ -1044,9 +1046,13 @@ let allDone = false,
           stubAddr: stubAddr, off: off,
           prepareMany: prepareMany, runPrepared: runPrepared,
         };
-        if (params.get("afterglow") === "probe") {
-          ag.probeAfterglow(agCtx);
-          agOk = true;
+        if (agProbeMode) {
+          agProbeResult = ag.probeAfterglow(agCtx);
+          agOk = !!(agProbeResult && agProbeResult.ok);
+          mark("BD-V3-PROBE", "verdict=" + (agOk ? "CAPABILITY_CANDIDATE" : "BLOCKED") +
+            " vector=" + (agProbeResult && agProbeResult.vector || "none") +
+            " reasons=" + (agProbeResult && agProbeResult.reasons ? agProbeResult.reasons.join(" | ") : "no-result") +
+            " kernel_rw=NOT_VERIFIED");
         } else {
           agOk = await ag.runAfterglow(agCtx);
           if (!agOk) mark("AG-RESULT", "afterglow returned false");
@@ -1054,7 +1060,9 @@ let allDone = false,
       } catch (agError) {
         mark("AG-FAIL", agError && agError.message ? agError.message : String(agError));
       }
-      mark("BD-V2-STAGE", "AFTERGLOW_PROBE_DONE result=" + (agOk ? "RETURNED" : "FAILED") + " kernel_rw=NOT_VERIFIED");
+      mark("BD-V3-STAGE", (agProbeMode ? "AFTERGLOW_PROBE_DONE" : "AFTERGLOW_RUN_DONE") +
+        " verdict=" + (agProbeMode ? (agOk ? "CAPABILITY_CANDIDATE" : "BLOCKED") : (agOk ? "RETURNED_TRUE" : "FAILED")) +
+        " kernel_rw=NOT_VERIFIED_BY_THIS_MARKER");
       allDone = true;
       finishUI(!!agOk);
       // Swap the address out. The browser restores the last one after a
