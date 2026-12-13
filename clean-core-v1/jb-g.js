@@ -488,6 +488,17 @@ let allDone = false,
     }
 
 
+    // 14.04 has only inherited WebKit offsets and no verified kernel vector.
+    // Refuse the full chain before attempting a WebKit UAF or kernel stage.
+    // The explicit ?stop=primitive research path above remains separate.
+    if (fwKey === "14.04") {
+      mark("FW1404-FULL-CHAIN-BLOCKED", "no verified kernel R/W vector; use the safe launch page");
+      state("14.04 full chain blocked: kernel vector unverified", "warn");
+      allDone = true;
+      finishUI(false);
+      return;
+    }
+
     const DO_JB = params.get("jb") !== "0";
     const DO_PATCH = params.get("patch") !== "0";
     const DO_PAYLOAD = params.get("payload") !== "0";

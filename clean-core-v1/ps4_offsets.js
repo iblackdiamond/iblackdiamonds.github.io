@@ -668,8 +668,8 @@ PS4["14.02"] = Object.assign({}, PS4["14.00"], {
 PS4["14.04"] = Object.assign({}, PS4["14.00"], {
   fw_status:
     "state=14.04 webkit=inherited-from-14.00 (probe only) " +
-    "kernel=NONE (apm_clone removed in 14.04; run ?afterglow=probe to test " +
-    "surviving clone devices) payload=none",
+    "kernel=NONE (apm_clone handler removed; no verified 14.04 kernel vector) " +
+    "payload=none; full chain blocked",
 });
 
 export function offsetsFor(uaString) {

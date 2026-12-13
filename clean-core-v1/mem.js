@@ -35,6 +35,11 @@ function addrNumber(x) {
 
 function aimFor(addrLike, size) {
   const address = addrNumber(addrLike);
+  if (!carrier || typeof carrier.aim !== "function" ||
+      typeof carrier.restore !== "function")
+    throw new Error("mem: no usable memory carrier installed");
+  if (!Number.isSafeInteger(size) || size < 1)
+    throw new RangeError("mem: invalid memory access size");
   if (size > carrier.windowBytes)
     throw new RangeError(
       `mem: ${size} exceeds the ${carrier.windowBytes}-byte window`,
