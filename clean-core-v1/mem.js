@@ -12,7 +12,7 @@ let carrier = null;
 function toI64(x) {
   if (x instanceof int64) return x;
   if (typeof x === "number") {
-    if (!Number.isFinite(x) || Math.floor(x) !== x || x < 0)
+    if (!Number.isSafeInteger(x) || x < 0)
       throw new TypeError(`mem: bad numeric address ${x}`);
 
     const hi = Math.floor(x / 0x100000000);
@@ -27,7 +27,10 @@ function addrNumber(x) {
   const a = toI64(x);
   if (a.hi > 0xffff)
     throw new RangeError(`mem: non-canonical address 0x${a.toString()}`);
-  return a.hi * 0x100000000 + a.low;
+  const address = a.hi * 0x100000000 + a.low;
+  if (!Number.isSafeInteger(address))
+    throw new RangeError("mem: address cannot be represented exactly as a Number");
+  return address;
 }
 
 function aimFor(addrLike, size) {
