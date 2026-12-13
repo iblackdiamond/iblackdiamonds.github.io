@@ -541,6 +541,49 @@ let allDone = false,
         mark("WEBKIT-RW-UNVERIFIED", String(verifyError));
       }
       mark("WEBKIT-RW-RESULT", rwVerified ? "USERLAND_RW_VERIFIED" : "UNVERIFIED");
+      // Additional independent allocations. Every byte is restored, even on failure.
+      // These are userland-owned buffers, NOT arbitrary kernel addresses.
+      let checked = 0;
+      let multiOk = true;
+      const allocations = [new ArrayBuffer(96), new ArrayBuffer(160), new ArrayBuffer(256)];
+      for (let b = 0; b < allocations.length; b++) {
+        const view = new Uint8Array(allocations[b]);
+        for (let j = 0; j < view.length; j++) view[j] = (j * 29 + b * 53 + 7) & 255;
+        try {
+          const objectAddr = pp.leakval(allocations[b]);
+          const implAddr = pp.read8(objectAddr.add32(off.wk_ArrayBuffer_m_impl));
+          const dataAddr = pp.read8(implAddr.add32(off.wk_ArrayBuffer_m_contents_m_data));
+          const positions = [3, 37, view.length - 5];
+          for (const pos of positions) {
+            const addr = dataAddr.add32(pos);
+            const before = view[pos];
+            if (pp.read1(addr) !== before) throw new Error("read mismatch buffer=" + b + " offset=" + pos);
+            const changed = before ^ 0xa5;
+            try {
+              pp.write1(addr, changed);
+              if (view[pos] !== changed || pp.read1(addr) !== changed) {
+                throw new Error("write mismatch buffer=" + b + " offset=" + pos);
+              }
+            } finally {
+              try { pp.write1(addr, before); }
+              catch (restoreError) { mark("MULTI-RESTORE-ERROR", String(restoreError)); }
+              if (view[pos] !== before) view[pos] = before;
+            }
+            if (view[pos] !== before || pp.read1(addr) !== before) {
+              throw new Error("restore mismatch buffer=" + b + " offset=" + pos);
+            }
+            checked++;
+          }
+        } catch (multiError) {
+          multiOk = false;
+          mark("WEBKIT-MULTI-FAIL", "buffer=" + b + " " + String(multiError));
+          break;
+        }
+      }
+      mark("WEBKIT-MULTI-RESULT", (multiOk && checked === 9 && rwVerified)
+        ? "OWNED_MULTIBUFFER_RW_VERIFIED checks=9 buffers=3 (arbitrary R/W NOT proven)"
+        : "UNVERIFIED checks=" + checked + " buffers=3");
+
 
       allDone = true;
       finishUI(false); // Do not display success for alignment-only evidence.

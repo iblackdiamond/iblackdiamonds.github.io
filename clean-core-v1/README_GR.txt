@@ -1,15 +1,17 @@
-BLACKDIAMOND — PS4 14.04 HARDWARE V5
+BLACKDIAMOND 14.04 — WEBKIT MULTIBUFFER HARDWARE V6
 
 Ανέβασε τα jb-g.js, experimental-launch.html, hardware-test.html στο clean-core-v1.
 
-TEST A: ελέγχει read1/write1 σε προσωρινό ArrayBuffer που ανήκει στη σελίδα.
-Συγκρίνει την τιμή με ανεξάρτητη JS Uint8Array, επαναφέρει το byte,
-και αναφέρει WEBKIT-RW-RESULT USERLAND_RW_VERIFIED μόνο αν όλα περάσουν.
-Αυτό δεν αποδεικνύει kernel R/W ούτε γενικευμένο arbitrary R/W.
+TEST A: ελέγχει read1/write1 σε 3 ανεξάρτητα, προσωρινά ArrayBuffer
+και 9 συνολικά byte positions. Κάθε write επαληθεύεται μέσω JS view
+και p.read1, και το αρχικό byte επαναφέρεται. Αποτέλεσμα:
+WEBKIT-MULTI-RESULT OWNED_MULTIBUFFER_RW_VERIFIED checks=9 buffers=3
+μόνο όταν περάσουν και οι 9 έλεγχοι μαζί με το αρχικό V5 test.
 
-TEST B: διατηρεί το υπάρχον Afterglow probe με mem=2.
-ΔΕΝ μεταφέρει ολόκληρη την upstream p39, ούτε προσθέτει kernel exploit.
-Η upstream p39 είναι διαφορετική έκδοση και απαιτεί πλήρη έλεγχο συμβατότητας.
+ΣΗΜΑΝΤΙΚΟ: Το αποτέλεσμα ΔΕΝ αποδεικνύει καθολικό arbitrary R/W,
+kernel read/write ή jailbreak. Ελέγχει μόνο μνήμη που ανήκει στη σελίδα.
 
-Ενδεχόμενος κίνδυνος: browser crash, PS4 reboot, memory error.
-Πρώτα TEST A μία φορά, μετά αν χρειάζεται TEST B.
+TEST B: παραμένει πειραματικό και δεν χρειάζεται να το τρέξεις.
+Η πλήρης upstream p39 ΔΕΝ έχει μεταφερθεί. Δεν υπάρχει νέο kernel exploit.
+
+Κίνδυνος: browser crash, επανεκκίνηση, memory error.
