@@ -500,7 +500,14 @@ let allDone = false,
     // Full-chain execution is a deliberate opt-in, never an automatic launch.
     // The ?stop=primitive research path above remains available separately.
     if (fwKey === "14.04") {
-      if (params.get("unsafe_full") !== "1") {
+      // A diagnostic probe is not the full kernel chain. Only the exact
+      // afterglow=probe route bypasses the explicit full-chain opt-in.
+      // Unknown afterglow values and normal full-chain requests stay gated.
+      const afterglowProbeOnly = params.get("afterglow") === "probe";
+      if (afterglowProbeOnly) {
+        mark("FW1404-PROBE-ROUTE", "Afterglow probe requested; full-chain opt-in not required; kernel R/W NOT VERIFIED");
+      }
+      if (!afterglowProbeOnly && params.get("unsafe_full") !== "1") {
         mark("FW1404-EXPLICIT-OPT-IN-REQUIRED",
           "full chain is experimental; add unsafe_full=1 only if you accept crash/reboot risk");
         state("14.04 experimental full chain requires explicit opt-in", "warn");
@@ -508,8 +515,10 @@ let allDone = false,
         finishUI(false);
         return;
       }
-      mark("FW1404-EXPERIMENTAL-UNBLOCKED",
-        "explicit user opt-in; kernel R/W NOT VERIFIED; crash/reboot possible");
+      if (!afterglowProbeOnly) {
+        mark("FW1404-EXPERIMENTAL-UNBLOCKED",
+          "explicit user opt-in; kernel R/W NOT VERIFIED; crash/reboot possible");
+      }
     }
 
     const DO_JB = params.get("jb") !== "0";
@@ -1054,8 +1063,10 @@ let allDone = false,
           prepareMany: prepareMany, runPrepared: runPrepared,
         };
         if (params.get("afterglow") === "probe") {
-          ag.probeAfterglow(agCtx);
-          agOk = true;
+          mark("AG-PROBE-START", "calling probeAfterglow; diagnostic only");
+          const probeResult = await ag.probeAfterglow(agCtx);
+          mark("AG-PROBE-RETURN", "returned=" + String(probeResult) + "; kernel R/W NOT VERIFIED");
+          agOk = false; // A diagnostic return must never be shown as exploit success.
         } else {
           agOk = await ag.runAfterglow(agCtx);
           if (!agOk) mark("AG-RESULT", "afterglow returned false");

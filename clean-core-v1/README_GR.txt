@@ -1,12 +1,19 @@
-BLACKDIAMOND ONLINE HARDWARE V2 — PS4 FW 14.04
+BLACKDIAMOND 14.04 — AFTERGLOW TEST B ROUTE FIX V3
 
-Ανέβασε τα 2 αρχεία jb-g.js και hardware-test.html στο clean-core-v1, δίπλα στο υπάρχον experimental-launch.html.
-Ανοιξε hardware-test.html στο PS4. Πρώτα TEST A, μετά TEST B εφόσον το PS4 λειτουργεί κανονικά.
-Τα links χρησιμοποιούν τον ήδη υπάρχοντα experimental-launch.html. Δεν χρησιμοποιούν unsafe_full=1.
-Το jb-g.js προέρχεται από την προηγούμενη EXPLICIT_UNBLOCK_V1 έκδοση, διατηρεί τη χειροκίνητη επιλογή unsafe_full=1 αλλά ΔΕΝ την ενεργοποιεί αυτό το dashboard.
-Το jb-g.js προσθέτει πραγματική καταγραφή runtime mark() στο localStorage. Το dashboard την αναλύει χωρίς κατασκευασμένα PASS.
-ΠΡΟΣΟΧΗ: το WebKit UAF μπορεί να παγώσει/επανεκκινήσει την κονσόλα. Δεν υπάρχει εγγύηση διατήρησης logs σε crash.
+Ανέβασε τα 3 αρχεία στον ίδιο φάκελο clean-core-v1:
+  jb-g.js  (αντικατάσταση)
+  experimental-launch.html  (αντικατάσταση — cache bust)
+  hardware-test.html  (αντικατάσταση)
 
-ΕΤΟΙΜΟ: δύο πραγματικές online διαδρομές, συλλογή logs, ξεχωριστή ταξινόμηση WebKit carrier και Afterglow probe.
-ΔΕΝ ΕΙΝΑΙ ΕΤΟΙΜΟ: ανεξάρτητος WebKit arbitrary R/W verifier, kernel vulnerability/exploit, πραγματικό kernel read, πραγματικό kernel write, HEN.
-Δεν έχουν γίνει PS4 tests από τον δημιουργό αυτού του πακέτου. Ο έλεγχος σύνταξης δεν αποτελεί hardware test.
+Διατηρείς τα υπόλοιπα αρχεία (core.js, mem.js, afterglow-g.js κλπ.).
+
+Άνοιξε: https://iblackdiamond.github.io/iblackdiamonds.github.io/clean-core-v1/hardware-test.html
+Πάτησε TEST B. Επιστροφή και Φόρτωση logs.
+
+Τι αλλάζει:
+- Το ακριβές ?afterglow=probe παρακάμπτει ΜΟΝΟ το opt-in full-chain.
+- Το κανονικό full chain εξακολουθεί να απαιτεί unsafe_full=1.
+- Νέα logs: FW1404-PROBE-ROUTE, AG-HANDOFF, AG-PROBE-START, AG-PROBE-RETURN.
+- Επιστροφή από probe ΔΕΝ εμφανίζεται ως επιτυχία exploit.
+
+ΠΡΟΣΟΧΗ: το Afterglow probe εκτελεί πραγματικό κώδικα και μπορεί να παγώσει ή να επανεκκινήσει το PS4. Δεν έχει επιβεβαιωθεί kernel exploit ή kernel R/W.
