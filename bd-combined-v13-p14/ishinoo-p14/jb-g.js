@@ -648,17 +648,36 @@ let allDone = false,
       mark("AUTO-RELOAD-RESUME", "reload=" + retryCount() + "/" + RETRY_MAX);
 
     state("running the primitive...", "warn");
+    mark("BD-V2-STAGE", "WEBKIT_START fw=" + fwKey + " attempts=" + ATTEMPTS);
     await new Promise((r) => setTimeout(r, 0));
 
+    // Informational heartbeat only: never treats a live page as a successful
+    // primitive and never interrupts a native/GC operation in progress.
+    const bdStarted = Date.now();
+    let bdPrimitivePending = true;
+    const bdHeartbeat = setInterval(function () {
+      if (!bdPrimitivePending) return;
+      mark("BD-V2-WAIT", "WEBKIT_PENDING elapsed_s=" + Math.floor((Date.now() - bdStarted) / 1000));
+    }, 10000);
     const PRIMITIVE_LOUD = /FAIL|ERROR|THREW|RETRY|ABORT|PASS/i;
-    const carrier = await establishPrimitive({
-      maxAttempts: ATTEMPTS,
-      onEvent: (t, d, a) =>
-        (PRIMITIVE_LOUD.test(t) ? mark : trace)(
-          t,
-          (a != null ? "[" + a + "] " : "") + (d || ""),
-        ),
-    });
+    let carrier;
+    try {
+      carrier = await establishPrimitive({
+        maxAttempts: ATTEMPTS,
+        onEvent: (t, d, a) =>
+          (PRIMITIVE_LOUD.test(t) ? mark : trace)(
+            t,
+            (a != null ? "[" + a + "] " : "") + (d || ""),
+          ),
+      });
+      mark("BD-V2-STAGE", "WEBKIT_RESOLVED elapsed_ms=" + (Date.now() - bdStarted));
+    } catch (bdErr) {
+      mark("BD-V2-STAGE", "WEBKIT_REJECTED elapsed_ms=" + (Date.now() - bdStarted) + " error=" + String(bdErr));
+      throw bdErr;
+    } finally {
+      bdPrimitivePending = false;
+      clearInterval(bdHeartbeat);
+    }
     installWindowP(carrier, { promote: false });
     if (!window.p) throw new Error("window.p was not installed");
     p = window.p;
@@ -1035,6 +1054,7 @@ let allDone = false,
       } catch (agError) {
         mark("AG-FAIL", agError && agError.message ? agError.message : String(agError));
       }
+      mark("BD-V2-STAGE", "AFTERGLOW_PROBE_DONE result=" + (agOk ? "RETURNED" : "FAILED") + " kernel_rw=NOT_VERIFIED");
       allDone = true;
       finishUI(!!agOk);
       // Swap the address out. The browser restores the last one after a
