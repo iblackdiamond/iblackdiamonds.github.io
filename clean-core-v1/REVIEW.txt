@@ -1,0 +1,29 @@
+BLACKDIAMOND — WEBKIT PRIMITIVE SOURCE REVIEW / 2026-12-13
+Source: public GitHub iblackdiamond/iblackdiamonds.github.io, clean-core-v1/.
+Observed file blob SHAs:
+ core.js 28fb5747ba20206d905723526a0250b75c913d8f
+ mem.js e60e96f9f33b3a5ad592721f4b4f17e4196b2976
+ jb-g.js 8abe542fbc922b3dc97613ff5e97609c7658da29
+ ps4_offsets.js ab13805e3dadd6bf482067c9ff128e8bede8606c
+
+SOURCE-VERIFIED FINDINGS:
+1. core.js exports establishPrimitive(options), and explicitly rejects repeated use after fakeReleased and concurrent runs.
+2. mem.js exports installWindowP and pairStatus; its primitive API includes read1/read2/read4/read8/write1/write2/write4/write8/leakval.
+3. jb-g.js calls establishPrimitive in at least two code paths; in the main path it calls installWindowP(carrier,{promote:false}), checks window.p, then logs PRIMITIVE-OK.
+4. PRIMITIVE-OK is emitted after installation, not by itself a complete independent read/write proof.
+5. jb-g.js has check() logging PROOF-OK / PROOF-FAIL. Individual runtime proof outcomes cannot be inferred from source inspection.
+6. jb-g.js treats the presence of any afterglow parameter as OWN_KERNEL_STAGE, while ps4_offsets.js labels 14.04 kernel=NONE. This is a reason to keep the safe launcher isolated from experimental launch routes.
+7. ps4_offsets.js inherits 14.00 offsets for 14.04; this is not independent validation of 14.04 kernel offsets.
+
+DELIVERED CHANGE:
+- Replaces only clean-core-v1/launch.html with a fail-closed, informational safe launcher.
+- Does not import or execute the exploit modules, does not alter experimental-launch.html or jb-g.js.
+- Clarifies that WebKit primitive, kernel R/W and HEN are NOT VERIFIED by this page.
+
+NOT CLAIMED:
+- No WebKit arbitrary R/W hardware proof.
+- No kernel exploit, kernel R/W, patches or HEN proof.
+- No changes to the underlying primitive implementation.
+
+INSTALL: upload launch.html into clean-core-v1/ and replace the existing launch.html.
+No PS4 test is required to validate the text-only safety change.
