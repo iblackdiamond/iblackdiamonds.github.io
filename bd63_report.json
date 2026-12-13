@@ -1,0 +1,67 @@
+{
+  "project": "BLACKDIAMOND V63",
+  "scope": "offline ELF PT_LOAD mapping and metadata consistency, not authenticated symbol provenance",
+  "kernel_sha256": "02a24fef18c4993e0c5f1c5a22ea83114dab2d7fb32e7a0d63fce488d90f3563",
+  "matches_starter_expected_sha256": true,
+  "elf_load_segments": [
+    {
+      "file_offset": "0x0",
+      "vaddr": "0xffffffffca688000",
+      "filesz": 13625736,
+      "memsz": 13625736,
+      "flags": 5
+    },
+    {
+      "file_offset": "0xd20000",
+      "vaddr": "0xffffffffcbba8000",
+      "filesz": 6317712,
+      "memsz": 20007664,
+      "flags": 6
+    }
+  ],
+  "offset_entries": 249376,
+  "offset_categories": {
+    "low32_only": 155712,
+    "unmapped": 60139,
+    "mismatch": 33525
+  },
+  "offset_examples": {
+    "low32_only": {
+      "file_offset": "0x192",
+      "supplied": "0xca688192",
+      "segment_corrected": "0xffffffffca688192"
+    },
+    "unmapped": {
+      "file_offset": "0xcfe9d4",
+      "supplied": "0xcb3869d4",
+      "segment_corrected": null
+    },
+    "mismatch": {
+      "file_offset": "0xd20017",
+      "supplied": "0xcb3a8017",
+      "segment_corrected": "0xffffffffcbba8017"
+    }
+  },
+  "corrected_offset_count": 189237,
+  "symbol_entries": 249289,
+  "symbol_name_categories": {
+    "synthetic_sub_name": 179885,
+    "outside_load_segments": 69404
+  },
+  "symbol_examples": {
+    "synthetic_sub_name": {
+      "virtualAddress": "0x00000000CA688192",
+      "size": "0x000043",
+      "name": "sub_ca688192"
+    },
+    "outside_load_segments": {
+      "virtualAddress": "0x00000000CB3869D4",
+      "size": "0x00005D",
+      "name": "sub_cb3869d4"
+    }
+  },
+  "symbol_size_zero_count": 0,
+  "symbol_name_verdict": "Synthetic sub_* names are not independently validated function boundaries or real kernel symbols.",
+  "kernel_rw_verdict": "UNVERIFIED: ELF/static data and WebKit userland logs cannot prove kernel read/write. Requires independently reviewed runtime evidence.",
+  "ps4_log_verdict": "NOT_COLLECTED: no new PS4 V63 hardware log supplied."
+}
